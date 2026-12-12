@@ -63,16 +63,74 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .spectrum-legend span{display:inline-flex;align-items:center;gap:6px}
 .spectrum-legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 
-/* KPIs */
+/* KPIs: การ์ดสีเต็ม */
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.kpi{position:relative;display:block;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px 14px 20px;overflow:hidden;transition:border-color .15s,transform .15s}
-.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
-.kpi:hover{border-color:var(--c);transform:translateY(-1px)}
-.kpi .lbl,.kpi .sub,.kpi .num{display:block}
-.kpi .lbl{font-size:13.5px;color:var(--muted)}
-.kpi .num{font-family:var(--display);font-weight:700;font-size:clamp(28px,2.6vw,42px);line-height:1.1;color:var(--c);font-variant-numeric:tabular-nums}
-.kpi .num small{font-size:14px;font-weight:600;color:var(--muted);margin-left:4px}
-.kpi .sub{font-size:12.5px;color:var(--muted)}
+.kpi{position:relative;display:block;text-align:left;border:0;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));border-radius:16px;padding:16px 18px 14px;overflow:hidden;min-height:122px;box-shadow:0 12px 26px -16px var(--c);transition:transform .15s,box-shadow .15s}
+.kpi::after{content:"";position:absolute;right:-34px;bottom:-46px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.13)}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 18px 30px -16px var(--c)}
+.kpi .lbl,.kpi .sub,.kpi .num{display:block;position:relative;z-index:1}
+.kpi .lbl{font-size:13.5px;font-weight:600;opacity:.95;padding-right:44px}
+.kpi .num{font-family:var(--display);font-weight:700;font-size:clamp(28px,2.5vw,40px);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .num small{font-size:14px;font-weight:600;opacity:.9;margin-left:4px}
+.kpi .sub{font-size:12.5px;opacity:.9}
+.kpi .ico{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center;z-index:1}
+.kpi .ico svg{width:22px;height:22px}
+.kpi .more{position:absolute;right:14px;bottom:11px;font-size:12px;font-weight:600;opacity:.9;z-index:1}
+
+/* ผังอาคาร */
+.map-panel{margin-top:14px}
+.map-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:10px}
+.map-head .hint{margin:0}
+.map-wrap{container-type:inline-size}
+.map{position:relative;aspect-ratio:1834/730;border-radius:16px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(#EEF2F8 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#EEF2F8 1px,transparent 1px) 0 0/44px 44px,
+  radial-gradient(120% 90% at 15% 0%,#F2F7FF 0%,#fff 55%),radial-gradient(80% 80% at 100% 100%,#FFF1F4 0%,transparent 60%)}
+.node{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--d) * 1%);aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:none;z-index:2}
+.node .ring{position:absolute;inset:0;border-radius:50%;border:3px solid #fff;
+  background:radial-gradient(circle at 50% 38%,#fff 0%,color-mix(in srgb,var(--c) 14%,#fff) 58%,color-mix(in srgb,var(--c) 30%,#fff) 100%);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,#fff),0 22px 40px -22px var(--c);transition:transform .2s}
+.node .ring::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 28%,transparent)}
+.node .ring::after{content:"";position:absolute;inset:-18%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--c) 18%,transparent)}
+.node:hover .ring,.node:focus-visible .ring{transform:scale(1.05)}
+.node svg.nb{position:absolute;inset:7%;width:86%;height:86%}
+.node .pct{position:absolute;top:4%;right:-6%;display:inline-flex;align-items:center;gap:4px;background:var(--c);color:#fff;font-weight:700;font-size:clamp(10px,.68cqw,13px);padding:2px 9px;border-radius:20px;box-shadow:0 4px 10px -4px var(--c);white-space:nowrap}
+.node .pct svg{width:1.1em;height:1.1em}
+.node .new{position:absolute;top:4%;left:-4%;background:#fff;color:var(--c);border:1.5px solid var(--c);font-weight:700;font-size:clamp(10px,.62cqw,12px);padding:1px 8px;border-radius:20px;white-space:nowrap}
+.node .lbl{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.2}
+.node .lbl span{display:block;font-size:clamp(11px,.72cqw,14px);color:var(--muted)}
+.node .lbl b{font-family:var(--display);font-size:clamp(18px,1.55cqw,30px);color:var(--c);font-variant-numeric:tabular-nums}
+.node .lbl b small{font-size:.5em;color:var(--muted);margin-left:3px;font-weight:600}
+.node.empty .lbl b{color:var(--muted)}
+.map-card{position:absolute;z-index:3;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 36px -24px rgba(23,32,51,.45);padding:clamp(10px,.9cqw,18px)}
+.map-sum{left:2.2%;top:4%;width:19%}
+.map-sum .ttl{display:flex;align-items:center;gap:10px}
+.map-sum .ttl i{width:clamp(28px,2.1cqw,40px);aspect-ratio:1;border-radius:10px;display:grid;place-items:center;background:conic-gradient(from 200deg,#2F80F6,#B07CF2,#E8457A,#FB8C2C,#8BBF3F,#14B1C4,#2F80F6)}
+.map-sum .ttl i svg{width:60%;height:60%}
+.map-sum .ttl b{display:block;font-family:var(--display);font-size:clamp(12px,.8cqw,15px);letter-spacing:.02em}
+.map-sum .ttl small{display:block;font-size:clamp(10px,.62cqw,12px);color:var(--muted)}
+.map-sum .big{font-family:var(--display);font-weight:700;font-size:clamp(30px,2.6cqw,48px);line-height:1.05;margin-top:clamp(6px,.6cqw,12px);font-variant-numeric:tabular-nums}
+.map-sum .big small{font-size:.38em;color:var(--muted);margin-left:4px}
+.map-sum .cap{font-size:clamp(10px,.66cqw,13px);color:var(--muted);margin-bottom:clamp(6px,.6cqw,10px)}
+.map-sum ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(3px,.35cqw,6px) clamp(8px,.8cqw,14px)}
+.map-sum li button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;width:100%;border:0;background:none;padding:2px 0;font-size:clamp(10px,.66cqw,13px)}
+.map-sum li i{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.map-sum li i em{display:block;height:100%;background:var(--c);border-radius:3px}
+.map-sum li b{font-family:var(--display);font-variant-numeric:tabular-nums}
+.map-latest{left:60.5%;top:4%;width:17%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.map-latest:hover{border-color:#CBD3E0}
+.map-latest .k{font-size:clamp(10px,.66cqw,13px);color:var(--muted);display:block}
+.map-latest .v{display:block;font-family:var(--display);font-weight:700;font-size:clamp(20px,1.7cqw,32px);line-height:1.15;color:var(--ok)}
+.map-latest .v small{font-size:.45em;color:var(--muted);margin-left:4px}
+.map-latest .chips2{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.map-latest .chips2 .badge{font-size:clamp(10px,.62cqw,12px);padding:1px 8px}
+@container (max-width:1100px){
+  .map{aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px 10px;padding:12px}
+  .map-card{position:static;width:auto;grid-column:1/-1}
+  .node{position:relative;left:auto;top:auto;transform:none;width:min(150px,74%);margin:14px auto 78px;justify-self:center}
+  .node .pct{font-size:11px}.node .lbl{white-space:normal;width:130%}.node .lbl span{font-size:12px}.node .lbl b{font-size:22px}
+  .map-sum .ttl b{font-size:14px}.map-sum .big{font-size:36px}.map-sum li button,.map-sum .cap,.map-latest .k{font-size:12.5px}
+  .map-latest .v{font-size:24px}
+}
 
 /* Main grid */
 .main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,2.1fr) minmax(320px,1.15fr);gap:14px;margin-top:14px}
@@ -101,6 +159,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tile-id{font-family:var(--display);font-weight:700;font-size:20px;color:var(--c)}
 .tile-share{font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 70%,#000);padding:2px 8px;border-radius:20px}
 .tile svg.bld{display:block;width:100%;height:150px;margin:-2px 0 0}
+.tile-name{font-size:12px;color:var(--muted);margin-top:-4px}
 .tile-num{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
 .tile-num small{font-size:14px;color:var(--muted);font-weight:600;margin-left:4px}
 .mini{display:flex!important;height:8px;border-radius:4px;overflow:hidden;background:var(--soft)}
@@ -109,8 +168,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tile.flag{border:2px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 8%,#fff),#fff 65%)}
 .tile.flag .tile-num{color:var(--c)}
 .flag-badge{position:absolute;top:-11px;left:14px;background:var(--c);color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px;box-shadow:0 4px 10px -4px var(--c)}
-.tile.construct{border-style:dashed;background:repeating-linear-gradient(135deg,#fff 0 12px,#FAFBFC 12px 24px)}
-.tile.construct .tile-num{font-size:18px;color:var(--muted)}
+.tile.empty .tile-num{color:var(--muted)}
 
 /* Table */
 .table-panel{margin-top:14px}
@@ -214,7 +272,7 @@ dialog[open]{animation:pop .22s ease-out}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.main{grid-template-columns:1fr}.main>.right{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.actions{margin-left:0;width:100%}.clock{display:none}.dl{grid-template-columns:1fr}.tile{min-height:236px}.tile svg.bld{height:124px}.m-hero{grid-template-columns:1fr}.m-hero svg{max-height:170px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{header.top .actions,.toolbar,.loading,.spectrum-legend,#btnCopy{display:none!important}header.top{position:static}.tscroll{max-height:none;overflow:visible}.panel,.tile,.kpi,.icard{break-inside:avoid}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header.top .actions,.toolbar,.loading,.spectrum-legend,#btnCopy{display:none!important}header.top{position:static}.tscroll{max-height:none;overflow:visible}.panel,.tile,.kpi,.icard{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -224,6 +282,7 @@ dialog[open]{animation:pop .22s ease-out}
   <defs>
     <linearGradient id="glassL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F9FF"/><stop offset="1" stop-color="#BFD6F2"/></linearGradient>
     <linearGradient id="glassR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DCF3"/><stop offset="1" stop-color="#8FAED6"/></linearGradient>
+    <linearGradient id="glassModern" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC8F2"/><stop offset=".45" stop-color="#4F86C9"/><stop offset="1" stop-color="#26508F"/></linearGradient>
     <linearGradient id="litW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7D1"/><stop offset="1" stop-color="#FFE08A"/></linearGradient>
     <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#172033" stop-opacity=".22"/><stop offset="1" stop-color="#172033" stop-opacity="0"/></radialGradient>
   </defs>
@@ -266,6 +325,14 @@ dialog[open]{animation:pop .22s ease-out}
 
   <section class="kpis" id="kpis" aria-label="ตัวชี้วัดหลัก"></section>
 
+  <section class="panel map-panel" aria-labelledby="mapTitle">
+    <div class="map-head">
+      <h2 id="mapTitle">ผังจุดให้บริการสัญญาณ WiFi รายอาคาร</h2>
+      <p class="hint">ขนาดวงกลมเทียบขนาดอาคารจริง ตัวเลขคือจำนวนจุดให้บริการ คลิกอาคารเพื่อดูรายละเอียด</p>
+    </div>
+    <div class="map-wrap"><div class="map" id="map"></div></div>
+  </section>
+
   <section class="main">
     <div class="stack">
       <div class="panel">
@@ -282,7 +349,7 @@ dialog[open]{animation:pop .22s ease-out}
 
     <div class="panel">
       <h2>อาคารและจุดให้บริการ</h2>
-      <p class="hint">คลิกอาคารเพื่อดูตำแหน่งติดตั้งแยกตามชั้น ความสูงของภาพตามชั้นสูงสุดที่มีจุดติดตั้ง (อาคารที่ยังไม่ระบุชั้นแสดง 3 ชั้น) คลื่นสัญญาณเข้มตามจำนวนจุด</p>
+      <p class="hint">คลิกอาคารเพื่อดูตำแหน่งติดตั้งแยกตามชั้น ภาพอาคารแสดงจำนวนชั้นจริง คลื่นสัญญาณเข้มตามจำนวนจุด</p>
       <div class="tiles" id="tiles"></div>
     </div>
 
@@ -377,14 +444,24 @@ const FETCH_TIMEOUT_MS = 15000;     // ยกเลิกการดึงข�
 const CACHE_KEY = 'wifi-eng-csv-v3';
 const VISIT_KEY = 'wifi-eng-visit';
 
-/* อาคาร: floors = จำนวนชั้นของภาพ 3D (ไม่ระบุ = ใช้ชั้นสูงสุดที่พบในข้อมูล), size = ขนาดฐานอาคาร
+/* ข้อมูลอาคาร
+   floors = จำนวนชั้นจริง (ใช้วาดภาพ 3D และวิเคราะห์ความครอบคลุมรายชั้น)
+   size   = ขนาดฐานอาคารในภาพ 3D, style 'modern' = อาคารกระจกสมัยใหม่
+   map    = ตำแหน่งบนผัง x, y (% ของผัง) และ d = เส้นผ่านศูนย์กลางวงกลม (% ของความกว้างผัง) เทียบขนาดอาคารจริง
    อาคารใหม่ที่ไม่มีในรายการนี้ (เช่น EN9) จะแสดงอัตโนมัติเมื่อมีข้อมูลในชีต */
 const BUILDINGS = [
-  {id:'EN1', color:'#8BBF3F'}, {id:'EN2', color:'#B07CF2'}, {id:'EN3', color:'#2F80F6'},
-  {id:'EN4', color:'#5C5BD4'}, {id:'EN5', color:'#4FC3F7'}, {id:'EN6', color:'#14B1C4'},
-  {id:'EN7', color:'#FB8C2C'},
-  {id:'EN8', color:'#A6192E', note:'อาคารกำลังก่อสร้าง', flagship:'อาคารหลักหลังใหม่', size:1.35}
+  {id:'EN1', color:'#8BBF3F', floors:4, size:1.15, map:{x:83.9, y:58.5, d:13.1}},
+  {id:'EN2', color:'#B07CF2', floors:2, map:{x:86.9, y:17, d:9.3}},
+  {id:'EN3', color:'#2F80F6', floors:3, map:{x:40, y:28, d:10.9}},
+  {id:'EN4', color:'#5C5BD4', floors:2, name:'อาคารยานยนต์ไฟฟ้า', map:{x:55.9, y:40, d:9.8}},
+  {id:'EN5', color:'#4FC3F7', floors:2, name:'อาคารรถไฟความเร็วสูง', map:{x:66, y:70.5, d:10.1}},
+  {id:'EN6', color:'#14B1C4', floors:1, size:.9, map:{x:49.5, y:75, d:8.7}},
+  {id:'EN7', color:'#FB8C2C', floors:1, size:.9, map:{x:33.5, y:73.5, d:8.7}},
+  {id:'EN8', color:'#A6192E', floors:6, size:1.3, style:'modern', name:'อาคารหลักหลังใหม่', flagship:'อาคารหลักหลังใหม่', map:{x:16, y:69, d:13.6}}
 ];
+const FLOORS_OF = id => (BUILDINGS.find(b => b.id === id) || {}).floors || 0;
+/* ตำแหน่งสำรองบนผังสำหรับอาคารใหม่ที่ยังไม่กำหนดตำแหน่ง */
+const MAP_SLOTS = [{x:27.5, y:30, d:7.5}, {x:52, y:13, d:7}];
 const EXTRA_COLORS = ['#C2185B', '#00897B', '#6D4C41', '#3949AB', '#7CB342'];
 const C = {fac:'#1E6BFF', uni:'#F0A400', lease:'#E8457A', msu:'#12A89D'};
 const LABEL = {fac:'คณะวิศวกรรมศาสตร์', uni:'มหาวิทยาลัยมหาสารคาม', lease:'อินเทอร์เน็ตเช่าซื้อ', msu:'อินเทอร์เน็ต MSU'};
@@ -506,6 +583,9 @@ function parseSheet(text){
     else if (fac + uni !== n) issues.push(`ผู้ติดตั้ง คณะ ${fac} + มหาวิทยาลัย ${uni} ไม่เท่ากับจำนวนรวม ${n}`);
     if (lease + msu === 0){ msu = n; issues.push('ไม่ได้ระบุประเภทอินเทอร์เน็ต ระบบนับเป็น MSU'); }
     else if (lease + msu !== n) issues.push(`อินเทอร์เน็ต เช่าซื้อ ${lease} + MSU ${msu} ไม่เท่ากับจำนวนรวม ${n}`);
+    const fi = floorInfo(normThai(loc));
+    const maxF = FLOORS_OF(b);
+    if (maxF && fi.fnum != null && fi.fnum > maxF) issues.push(`ระบุชั้น ${fi.fnum} แต่อาคาร ${b} มี ${maxF} ชั้น`);
     if (col.bcols[b] != null){
       const v = num(c[col.bcols[b]]);
       if (v !== n) issues.push(`คอลัมน์ WiFi ${b} = ${v} ไม่ตรงกับจำนวนรวม ${n}`);
@@ -516,7 +596,6 @@ function parseSheet(text){
     if (!dateRaw) issues.push('ไม่ระบุวันที่บันทึก');
     else if (!dateObj) issues.push(`อ่านวันที่ "${dateRaw}" ไม่ได้`);
     const clean = normThai(loc.replace(/\s*MSU\s*ติดตั้งให้\s*ENG/i, '')).replace(/\s+/g, ' ').trim() || '(ไม่ระบุตำแหน่ง)';
-    const fi = floorInfo(normThai(loc));
     const r = {row: sheetRow, date: dateRaw, dateObj, b, loc, cleanLoc: clean, n, fac, uni, lease, msu, byUniNote,
       floor: fi.floor, fnum: fi.fnum, issues,
       prov: uni > fac ? 'uni' : 'fac', net: lease > msu ? 'lease' : 'msu'};
@@ -635,15 +714,16 @@ function computeSummary(){
   const groups = {}; DATA.forEach(r => (groups[r.b] ||= []).push(r));
   S = BLIST.map(B => {
     const rows = groups[B.id] || [];
-    const fnums = rows.map(r => r.fnum).filter(v => v != null);
+    let fnums = rows.map(r => r.fnum).filter(v => v != null);
+    if (B.floors === 1 && rows.length && !fnums.length) fnums = [1];   // อาคารชั้นเดียว: ภาพรวมอาคาร = ครอบคลุมชั้น 1
     return {...B, rows, total: sum(rows), fac: sum(rows, 'fac'), uni: sum(rows, 'uni'), lease: sum(rows, 'lease'), msu: sum(rows, 'msu'),
       topFloor: fnums.length ? Math.max(...fnums) : 0, floorSet: new Set(fnums).size,
+      gaps: (B.floors && fnums.length) ? Array.from({length: B.floors}, (_, k) => k + 1).filter(f => !fnums.includes(f)) : [],
       rooms: new Set(rows.map(r => r.cleanLoc)).size};
   });
   const total = sum(DATA);
   TOTALS = {total, fac: sum(DATA, 'fac'), uni: sum(DATA, 'uni'), lease: sum(DATA, 'lease'), msu: sum(DATA, 'msu'),
     active: S.filter(b => b.total > 0).length, max: Math.max(1, ...S.map(b => b.total))};
-  computeViewBox();
 }
 
 function countUp(el, to){
@@ -660,19 +740,20 @@ function render(){
   /* แถบสเปกตรัม */
   $('#spectrum').innerHTML = S.filter(b => b.total).map(b =>
     `<button type="button" style="--c:${b.color};flex:${b.total}" data-b="${esc(b.id)}" title="${esc(b.id)}: ${fmtN(b.total)} จุด (${pct(b.total, total)}%)" aria-label="${esc(b.id)} ${fmtN(b.total)} จุด"></button>`).join('');
-  $('#spectrumLegend').innerHTML = S.map(b => `<span style="--c:${b.color}"><i></i>${esc(b.id)} ${b.total ? fmtN(b.total) + ' จุด' : '(' + esc(b.note || 'ยังไม่มีจุด') + ')'}</span>`).join('');
+  $('#spectrumLegend').innerHTML = S.map(b => `<span style="--c:${b.color}"><i></i>${esc(b.id)} ${fmtN(b.total)} จุด</span>`).join('');
 
   /* ตัวชี้วัดหลัก */
   const K = [
-    {k: 'all', lbl: 'รวมจุดให้บริการ WiFi', v: total, c: '#172033', sub: `ใน ${T.active} อาคาร`},
-    {k: 'fac', lbl: LABEL.fac, v: T.fac, c: C.fac, sub: `${pct(T.fac, total)}% ของทั้งหมด`},
-    {k: 'uni', lbl: LABEL.uni, v: T.uni, c: C.uni, sub: `${pct(T.uni, total)}% ของทั้งหมด`},
-    {k: 'lease', lbl: LABEL.lease, v: T.lease, c: C.lease, sub: `${pct(T.lease, total)}% ของทั้งหมด`},
-    {k: 'msu', lbl: LABEL.msu, v: T.msu, c: C.msu, sub: `${pct(T.msu, total)}% ของทั้งหมด`},
-    {k: 'bld', lbl: 'อาคารที่มีสัญญาณ', v: T.active, c: '#5C5BD4', sub: `จาก ${S.length} อาคาร`, unit: 'อาคาร'}
+    {k: 'all', lbl: 'รวมจุดให้บริการ WiFi', v: total, c: '#A6192E', c2: '#E2445E', ico: 'wifi', sub: `ใน ${T.active} อาคาร`},
+    {k: 'fac', lbl: LABEL.fac, v: T.fac, c: '#1E5EF0', c2: '#4C93FF', ico: 'fac', sub: `${pct(T.fac, total)}% ของทั้งหมด`},
+    {k: 'uni', lbl: LABEL.uni, v: T.uni, c: '#E98A00', c2: '#F8B830', ico: 'uni', sub: `${pct(T.uni, total)}% ของทั้งหมด`},
+    {k: 'lease', lbl: LABEL.lease, v: T.lease, c: '#D9366C', c2: '#F2779F', ico: 'lease', sub: `${pct(T.lease, total)}% ของทั้งหมด`},
+    {k: 'msu', lbl: LABEL.msu, v: T.msu, c: '#0E9488', c2: '#2CC6B6', ico: 'msu', sub: `${pct(T.msu, total)}% ของทั้งหมด`},
+    {k: 'bld', lbl: 'อาคารที่มีสัญญาณ', v: T.active, c: '#5246D6', c2: '#8C7CF8', ico: 'bld', sub: `จาก ${S.length} อาคาร`, unit: 'อาคาร'}
   ];
-  $('#kpis').innerHTML = K.map(x => `<button type="button" class="kpi" style="--c:${x.c}" data-k="${x.k}">
-    <span class="lbl">${x.lbl}</span><span class="num"><span data-to="${x.v}">${firstRender ? 0 : fmtN(x.v)}</span><small>${x.unit || 'จุด'}</small></span><span class="sub">${x.sub}</span></button>`).join('');
+  $('#kpis').innerHTML = K.map(x => `<button type="button" class="kpi" style="--c:${x.c};--c2:${x.c2}" data-k="${x.k}">
+    <span class="ico" aria-hidden="true">${ICONS[x.ico]}</span>
+    <span class="lbl">${x.lbl}</span><span class="num"><span data-to="${x.v}">${firstRender ? 0 : fmtN(x.v)}</span><small>${x.unit || 'จุด'}</small></span><span class="sub">${x.sub}</span><span class="more">ดูรายละเอียด ›</span></button>`).join('');
   document.querySelectorAll('#kpis [data-to]').forEach(el => countUp(el, +el.dataset.to));
 
   /* สัดส่วน */
@@ -688,19 +769,22 @@ function render(){
   /* การ์ดอาคาร เรียงตามเลขอาคาร */
   $('#tiles').innerHTML = S.map(b => {
     const id = esc(b.id), flag = b.flagship ? `<span class="flag-badge">${esc(b.flagship)}</span>` : '';
-    if (!b.total) return `<button type="button" class="tile construct${b.flagship ? ' flag' : ''}" style="--c:${b.color}" data-b="${id}" aria-label="อาคาร ${id} ${esc(b.note || 'ยังไม่มีจุดให้บริการ')}">
-      ${flag}<span class="tile-head"><span class="tile-id">${id}</span></span>
+    const name = `<span class="tile-name">${b.name && !b.flagship ? esc(b.name) + ' · ' : ''}${b.floors ? b.floors + ' ชั้น' : ''}</span>`;
+    if (!b.total) return `<button type="button" class="tile empty${b.flagship ? ' flag' : ''}" style="--c:${b.color}" data-b="${id}" aria-label="อาคาร ${id} ยังไม่มีจุดให้บริการ">
+      ${flag}<span class="tile-head"><span class="tile-id">${id}</span><span class="tile-share">0%</span></span>${name}
       ${bld3D(b)}
-      <span class="tile-num">${esc(b.note || 'ยังไม่มีจุดให้บริการ')}</span>
-      <span class="mini-legend"><span>จะแสดงจุดเมื่อเพิ่มข้อมูลในชีต</span></span></button>`;
+      <span class="tile-num">0<small>จุด</small></span>
+      <span class="mini"></span>
+      <span class="mini-legend"><span>รอข้อมูลจุดติดตั้งจากชีต</span></span></button>`;
     return `<button type="button" class="tile${b.flagship ? ' flag' : ''}" style="--c:${b.color}" data-b="${id}" aria-label="อาคาร ${id} ${fmtN(b.total)} จุด">
-      ${flag}<span class="tile-head"><span class="tile-id">${id}</span><span class="tile-share">${pct(b.total, total)}%</span></span>
+      ${flag}<span class="tile-head"><span class="tile-id">${id}</span><span class="tile-share">${pct(b.total, total)}%</span></span>${name}
       ${bld3D(b)}
       <span class="tile-num">${fmtN(b.total)}<small>จุด</small></span>
       <span class="mini"><i style="width:${pct(b.fac, b.fac + b.uni)}%;background:${C.fac}"></i><i style="width:${pct(b.uni, b.fac + b.uni)}%;background:${C.uni}"></i></span>
       <span class="mini-legend"><span>คณะฯ ${fmtN(b.fac)}</span><span>มหาวิทยาลัย ${fmtN(b.uni)}</span></span></button>`;
   }).join('');
 
+  renderMap();
   renderCharts();
   renderChips();
   renderTable();
@@ -709,8 +793,61 @@ function render(){
 }
 
 /* =====================================================================
+   ไอคอนและผังอาคาร
+   ===================================================================== */
+const SV = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const ICONS = {
+  wifi: SV('<path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.1a5 5 0 0 1 7 0"/><path d="M1.5 9a15 15 0 0 1 21 0"/><circle cx="12" cy="19.6" r="1.2" fill="#fff" stroke="none"/>'),
+  fac: SV('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>'),
+  uni: SV('<path d="M3 9l9-5 9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/>'),
+  lease: SV('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/>'),
+  msu: SV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'),
+  bld: SV('<path d="M4 21V7l7-4v18"/><path d="M11 21V9l9 3v9"/><path d="M7 9h1M7 13h1M7 17h1M15 14h1M15 17h1"/><path d="M2 21h20"/>')
+};
+const WIFI_S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12.6a10 10 0 0 1 14 0"/><path d="M8.5 16.1a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.4" fill="currentColor" stroke="none"/></svg>';
+
+function renderMap(){
+  const T = TOTALS;
+  let slot = 0;
+  const nodes = S.map(b => {
+    const pos = b.map || MAP_SLOTS[slot++]; if (!pos) return '';
+    const id = esc(b.id);
+    return `<button type="button" class="node${b.total ? '' : ' empty'}" style="--c:${b.color};--x:${pos.x};--y:${pos.y};--d:${pos.d}" data-b="${id}" aria-label="WiFi ${id} ${fmtN(b.total)} จุด">
+      <span class="ring" aria-hidden="true"></span>
+      ${bld3D(b, {cls: 'nb'})}
+      <span class="pct">${WIFI_S}${pct(b.total, T.total)}%</span>
+      ${b.flagship ? '<span class="new">ใหม่</span>' : ''}
+      <span class="lbl"><span>WiFi ${id}${b.name ? ' · ' + esc(b.name) : ''}</span><b>${fmtN(b.total)}<small>จุด</small></b></span>
+    </button>`;
+  }).join('');
+  const ranked = [...S].sort((a, b) => b.total - a.total || byBuilding(a.id, b.id));
+  const sumCard = `<div class="map-card map-sum">
+    <div class="ttl"><i aria-hidden="true">${ICONS.wifi}</i><div><b>WiFi SYSTEM</b><small>Faculty of Engineering · MSU</small></div></div>
+    <div class="big">${fmtN(T.total)}<small>จุด</small></div>
+    <div class="cap">${T.active} อาคาร · คณะฯ ${fmtN(T.fac)} · มหาวิทยาลัย ${fmtN(T.uni)}</div>
+    <ul>${ranked.map(b => `<li><button type="button" data-b="${esc(b.id)}" style="--c:${b.color}"><span>${esc(b.id)}</span><i><em style="width:${(b.total / T.max * 100).toFixed(1)}%"></em></i><b>${fmtN(b.total)}</b></button></li>`).join('')}</ul>
+  </div>`;
+  const {g, keys} = groupByDate();
+  let latest = '';
+  if (keys.length){
+    const L = g[keys[keys.length - 1]];
+    latest = `<button type="button" class="map-card map-latest" data-latest="1">
+      <span class="k">รอบบันทึกล่าสุด ${thDate(L.d)}</span>
+      <span class="v">+${fmtN(L.n)}<small>จุด</small></span>
+      <span class="chips2">${[...L.b].sort(byBuilding).map(id => `<span class="badge" style="--c:${colorOf(id)}"><i></i>${esc(id)} +${fmtN(sum(L.rows.filter(r => r.b === id)))}</span>`).join('')}</span>
+    </button>`;
+  }
+  $('#map').innerHTML = sumCard + latest + nodes;
+}
+function openLatest(){
+  const {g, keys} = groupByDate(); if (!keys.length) return;
+  const L = g[keys[keys.length - 1]];
+  openList(`รอบบันทึกล่าสุด ${thDate(L.d)}`, L.rows, '#1BA94C');
+}
+
+/* =====================================================================
    ภาพอาคาร 3D แบบไอโซเมตริก
-   ความสูง = ชั้นสูงสุดที่พบในข้อมูล (กำหนดเองได้ด้วย floors), คลื่นสัญญาณเข้มตามจำนวนจุด
+   จำนวนชั้นตามอาคารจริง (floors), คลื่นสัญญาณเข้มตามจำนวนจุด, กรอบภาพพอดีอาคารแต่ละหลัง
    ===================================================================== */
 function shade(hex, amt){ // amt -1..1 (ลบ = เข้มขึ้น, บวก = อ่อนลง)
   const n = parseInt(hex.slice(1), 16), t = amt < 0 ? 0 : 255, p = Math.abs(amt);
@@ -718,101 +855,129 @@ function shade(hex, amt){ // amt -1..1 (ลบ = เข้มขึ้น, บ�
   return '#' + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1);
 }
 function hash(s){ let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+const ISO = {S: 16, COS: 0.866, SIN: 0.5, fh: 0.95};
+const r1 = v => Math.round(v * 10) / 10;
 
-const ISO = {S: 17, COS: 0.866, SIN: 0.5, fh: 0.95, base: 66, mast: 16, wave: 19};
-function bldGeom(b){
-  const size = b.size || 1;
-  const w = 5.0 * size, d = 3.1 * size;                        // ฐานอาคาร (แกน x, y)
-  const F = Math.min(6, Math.max(2, b.floors || b.topFloor || 3));
-  const h = F * ISO.fh + 0.35;                                  // สูงรวม + ขอบหลังคา
-  const oy = ISO.base - (w + d) * ISO.SIN * ISO.S;
-  return {w, d, F, h, oy, halfW: (w + d) / 2 * ISO.COS * ISO.S,
-    top: Math.min(oy - h * ISO.S, oy + (w * .35 + d * .45) * ISO.SIN * ISO.S - h * ISO.S - ISO.mast - ISO.wave) - 6};
-}
-/* กรอบภาพร่วมของทุกอาคาร ตามอาคารที่สูงและกว้างที่สุดในข้อมูล
-   ทำให้ทุกภาพเต็มการ์ดและยังเปรียบเทียบความสูงกันได้ */
-let VIEWBOX = '-100 -112 200 190';
-function computeViewBox(){
-  const gs = S.map(bldGeom);
-  const top = Math.floor(Math.min(...gs.map(g => g.top), -60)), half = Math.ceil(Math.max(...gs.map(g => g.halfW)) + 8);
-  const bottom = ISO.base + 10;
-  VIEWBOX = `${-half} ${top} ${half * 2} ${bottom - top}`;
-}
 function bld3D(b, opts = {}){
   const S_ = ISO.S, COS = ISO.COS, SIN = ISO.SIN, fh = ISO.fh;
-  const {w, d, F, h} = bldGeom(b);
-  const construct = !b.total;
-  const level = construct ? 0 : b.total / TOTALS.max;
-  const ox = -((w - d) / 2) * COS * S_, oy = ISO.base - (w + d) * SIN * S_;
-  const P = (x, y, z) => [(ox + (x - y) * COS * S_).toFixed(1), (oy + ((x + y) * SIN - z) * S_).toFixed(1)].join(',');
+  const modern = b.style === 'modern', size = b.size || 1;
+  const w = (modern ? 5.6 : 5.0) * size, d = (modern ? 3.4 : 3.1) * size;
+  const F = Math.min(8, Math.max(1, b.floors || b.topFloor || 2));
+  const h = F * fh + 0.35;
+  const m = 0.95, lt = 0.28;                                   // ขอบสนามหญ้า, ความหนาฐาน
+  const level = b.total ? b.total / TOTALS.max : 0;
+  const c = b.color, edge = shade(c, -.45), rnd = hash(b.id);
+  let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+  const see = (x, y) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; };
+  const XY = (x, y, z) => [r1((x - y) * COS * S_), r1(((x + y) * SIN - z) * S_)];
+  const P = (x, y, z) => { const [a, bb] = XY(x, y, z); see(a, bb); return a + ',' + bb; };
   const poly = (pts, attr) => `<polygon points="${pts.map(p => P(...p)).join(' ')}" ${attr}/>`;
-  const c = b.color, top = shade(c, .42), left = c, right = shade(c, -.28), edge = shade(c, -.45);
-  const rnd = hash(b.id);
+  const qY = (yv, x0, x1, z0, z1, attr) => poly([[x0, yv, z0], [x1, yv, z0], [x1, yv, z1], [x0, yv, z1]], attr);
+  const qX = (xv, y0, y1, z0, z1, attr) => poly([[xv, y0, z0], [xv, y1, z0], [xv, y1, z1], [xv, y0, z1]], attr);
+  const qZ = (zv, x0, x1, y0, y1, attr) => poly([[x0, y0, zv], [x1, y0, zv], [x1, y1, zv], [x0, y1, zv]], attr);
+  const ln = (a, bb, attr) => { const [x1, y1] = XY(...a), [x2, y2] = XY(...bb); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${attr}/>`; };
+  const box = (x0, y0, z0, x1, y1, z1, col, e = edge) =>
+    qY(y1, x0, x1, z0, z1, `fill="${col}" stroke="${e}" stroke-width=".5"`) +
+    qX(x1, y0, y1, z0, z1, `fill="${shade(col, -.25)}" stroke="${e}" stroke-width=".5"`) +
+    qZ(z1, x0, x1, y0, y1, `fill="${shade(col, .3)}" stroke="${e}" stroke-width=".5"`);
+  const tree = (x, y, s = 1) => {
+    const [tx, ty] = XY(x, y, 0); see(tx - 8 * s, ty - 22 * s); see(tx + 8 * s, ty + 3);
+    return `<ellipse cx="${tx}" cy="${r1(ty + 1)}" rx="${r1(5.5 * s)}" ry="${r1(2.4 * s)}" fill="#1B3A1F" opacity=".16"/>`
+      + `<rect x="${r1(tx - 1)}" y="${r1(ty - 9 * s)}" width="2" height="${r1(9 * s)}" rx="1" fill="#7A5A3A"/>`
+      + `<circle cx="${tx}" cy="${r1(ty - 13 * s)}" r="${r1(6.8 * s)}" fill="#3FA34D"/>`
+      + `<circle cx="${r1(tx - 2.2 * s)}" cy="${r1(ty - 15.5 * s)}" r="${r1(3.3 * s)}" fill="#7DD07F"/>`;
+  };
+  const lamp = (x, y) => { const [lx, ly] = XY(x, y, 0); see(lx, ly - 15);
+    return `<line x1="${lx}" y1="${ly}" x2="${lx}" y2="${r1(ly - 13)}" stroke="#56627A" stroke-width="1.2"/><circle cx="${lx}" cy="${r1(ly - 14)}" r="1.8" fill="#FFE08A"/>`; };
+
   let g = '';
+  /* ฐานสนามหญ้าและทางเดิน */
+  g += qY(d + m, -m, w + m, -lt, 0, 'fill="#8CC47C"') + qX(w + m, -m, d + m, -lt, 0, 'fill="#74AE65"');
+  g += qZ(0, -m, w + m, -m, d + m, 'fill="#D3EDC8" stroke="#ACD79F" stroke-width=".6"');
+  const doorX0 = modern ? w * .16 : w * .62, doorX1 = modern ? w * .44 : w * .86;
+  g += qZ(0, doorX0 + .1, doorX1 - .1, d, d + m, 'fill="#F4F1EA" stroke="#E2DDD2" stroke-width=".5"');
+  g += tree(-m + .4, -m + .45, .95) + tree(w * .5, -m + .3, .8);            // ต้นไม้ด้านหลังอาคาร
 
-  // เงาพื้น
-  const [sx, sy] = P(w / 2, d / 2, 0).split(',').map(Number);
-  g += `<ellipse cx="${sx}" cy="${sy + 4}" rx="${(w + d) * COS * S_ * .62}" ry="${(w + d) * SIN * S_ * .55}" fill="url(#groundShadow)"/>`;
+  /* เงาอาคาร */
+  g += qZ(.005, .25, w + .55, .25, d + .5, 'fill="#1B3A1F" fill-opacity=".10"');
 
-  if (construct){
-    const st = `fill="${c}" fill-opacity=".07" stroke="${c}" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 3"`;
-    g += poly([[0, d, 0], [w, d, 0], [w, d, h], [0, d, h]], st) + poly([[w, 0, 0], [w, d, 0], [w, d, h], [w, 0, h]], st) + poly([[0, 0, h], [w, 0, h], [w, d, h], [0, d, h]], st);
-    for (let f = 1; f < F; f++) g += `<polyline points="${P(0, d, f * fh)} ${P(w, d, f * fh)} ${P(w, 0, f * fh)}" fill="none" stroke="${c}" stroke-opacity=".35" stroke-width=".8"/>`;
-    // เครนก่อสร้าง
-    const [bx, by] = P(-0.3, d + 0.6, 0).split(',').map(Number), ht = h * S_ + 26;
-    g += `<g stroke="#F0A400" stroke-width="2" stroke-linecap="round" fill="none"><path d="M${bx} ${by}V${by - ht}"/><path d="M${bx - 14} ${by - ht + 4}H${bx + 62}"/><path d="M${bx} ${by - ht - 8}L${bx - 14} ${by - ht + 4}M${bx} ${by - ht - 8}L${bx + 62} ${by - ht + 4}"/><path d="M${bx + 48} ${by - ht + 4}v18" stroke-width="1.2"/></g><rect x="${bx + 44}" y="${by - ht + 22}" width="8" height="6" fill="#F0A400"/>`;
+  if (modern){
+    /* อาคารกระจกสมัยใหม่ */
+    const band = .5;
+    g += qY(d, 0, w, 0, .14, `fill="${shade(c, -.4)}"`) + qX(w, 0, d, 0, .14, `fill="${shade(c, -.55)}"`);
+    g += qY(d, 0, w, .14, h - band, 'fill="url(#glassModern)" stroke="#1D3E73" stroke-width=".5"');
+    for (let x = .55; x < w - .1; x += .55) g += ln([x, d, .14], [x, d, h - band], 'stroke="#DCEBFF" stroke-opacity=".55" stroke-width=".5"');
+    for (let f = 1; f < F; f++) g += ln([0, d, f * fh], [w, d, f * fh], 'stroke="#0F2A55" stroke-opacity=".45" stroke-width=".8"');
+    g += qY(d, 0, w, h - band, h, `fill="${c}" stroke="${edge}" stroke-width=".5"`);           // แถบป้ายด้านบน
+    // ผนังขวา: วัสดุสีแดงพร้อมหน้าต่างแนวนอน
+    g += qX(w, 0, d, .14, h, `fill="${shade(c, -.18)}" stroke="${edge}" stroke-width=".5"`);
+    for (let f = 0; f < F; f++) g += qX(w, .25, d - .25, f * fh + .3, f * fh + fh - .22, 'fill="url(#glassR)"');
+    // หลังคา: หลังคาเขียว + แผงโซลาร์
+    g += qZ(h, 0, w, 0, d, `fill="${shade(c, .6)}" stroke="${edge}" stroke-width=".5"`);
+    g += qZ(h, .2, w - .2, .2, d - .2, 'fill="#ECEFF4"');
+    g += qZ(h + .01, .35, w * .38, .35, d - .35, 'fill="#9AD58A" stroke="#7DBB6E" stroke-width=".4"');
+    const px0 = w * .45, pw = (w - .35 - px0) / 4, pd = (d - .7) / 3;
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++)
+      g += qZ(h + .04, px0 + i * pw + .05, px0 + (i + 1) * pw - .05, .35 + j * pd + .05, .35 + (j + 1) * pd - .05, 'fill="#25467E" stroke="#9DB7E0" stroke-width=".35"');
+    // ครีบสีแดงตั้ง
+    g += box(-.1, d - .25, 0, .4, d + .2, h + .2, c);
+    g += box(w * .62, d - .2, .14, w * .62 + .28, d + .12, h - band, c);
+    // กันสาดทางเข้า
+    g += qY(d, doorX0, doorX1, .14, .85, 'fill="#163563" fill-opacity=".9"');
+    g += ln([doorX0 + .25, d + .7, 0], [doorX0 + .25, d + .7, .95], `stroke="${shade(c, -.3)}" stroke-width="1"`)
+      + ln([doorX1 - .25, d + .7, 0], [doorX1 - .25, d + .7, .95], `stroke="${shade(c, -.3)}" stroke-width="1"`);
+    g += box(doorX0 - .3, d, .95, doorX1 + .3, d + .85, 1.08, c);
+    // ป้ายชื่อบนแถบด้านบน
+    const [tx, ty] = XY(.75, d, h - band + .1);
+    g += `<g transform="matrix(${r1(COS * S_)},${r1(SIN * S_)},0,${S_},${tx},${ty})"><text x="0" y="0" font-family='${FONT_DISPLAY}' font-weight="700" font-size=".34" fill="#fff">${esc(b.id)} ENGINEERING</text></g>`;
   } else {
-    // ผนังซ้าย (ด้านหน้า) ผนังขวา และหลังคา
-    g += poly([[0, d, 0], [w, d, 0], [w, d, h], [0, d, h]], `fill="${left}" stroke="${edge}" stroke-width=".6"`);
-    g += poly([[w, 0, 0], [w, d, 0], [w, d, h], [w, 0, h]], `fill="${right}" stroke="${edge}" stroke-width=".6"`);
-    g += poly([[0, 0, h], [w, 0, h], [w, d, h], [0, d, h]], `fill="${top}" stroke="${edge}" stroke-width=".6"`);
-    g += poly([[0, d, 0], [w, d, 0], [w, d, .12], [0, d, .12]], `fill="${shade(c, -.35)}"`) + poly([[w, 0, 0], [w, d, 0], [w, d, .12], [w, 0, .12]], `fill="${shade(c, -.5)}"`);
-    const ins = 0.22; // ขอบกันตกบนหลังคา
-    g += poly([[ins, ins, h], [w - ins, ins, h], [w - ins, d - ins, h], [ins, d - ins, h]], `fill="${shade(c, .25)}"`);
-    // แถบพื้นแต่ละชั้น
+    /* อาคารมาตรฐาน */
+    const left = c, right = shade(c, -.28), top = shade(c, .42);
+    g += qY(d, 0, w, 0, h, `fill="${left}" stroke="${edge}" stroke-width=".6"`);
+    g += qX(w, 0, d, 0, h, `fill="${right}" stroke="${edge}" stroke-width=".6"`);
+    g += qY(d, 0, w, 0, .12, `fill="${shade(c, -.35)}"`) + qX(w, 0, d, 0, .12, `fill="${shade(c, -.5)}"`);
+    g += qZ(h, 0, w, 0, d, `fill="${top}" stroke="${edge}" stroke-width=".6"`);
+    g += qZ(h, .22, w - .22, .22, d - .22, `fill="${shade(c, .25)}"`);
     for (let f = 1; f < F; f++) g += `<polyline points="${P(0, d, f * fh)} ${P(w, d, f * fh)} ${P(w, 0, f * fh)}" fill="none" stroke="${shade(c, -.18)}" stroke-width=".9"/>`;
-    // หน้าต่างผนังซ้าย (ชั้นล่างเว้นที่สำหรับป้ายและประตู)
     const colsL = Math.max(3, Math.round(w * 1.15)), cwL = w / colsL;
-    for (let f = 1; f < F; f++) for (let j = 0; j < colsL; j++){
-      const x0 = j * cwL + cwL * .2, x1 = (j + 1) * cwL - cwL * .2, z0 = f * fh + .2, z1 = f * fh + fh - .16;
-      const lit = ((rnd >> ((f * 7 + j) % 29)) & 7) === 0;
-      g += poly([[x0, d, z0], [x1, d, z0], [x1, d, z1], [x0, d, z1]], `fill="url(#${lit ? 'litW' : 'glassL'})"`);
+    for (let f = 0; f < F; f++) for (let j = 0; j < colsL; j++){
+      const x0 = j * cwL + cwL * .2, x1 = (j + 1) * cwL - cwL * .2;
+      if (f === 0 && (x1 > w * .56 || x0 < w * .36)) continue;            // ชั้นล่าง: เว้นที่ป้ายชื่อและประตู
+      const z0 = f * fh + .2, z1 = f * fh + fh - .16, lit = ((rnd >> ((f * 7 + j) % 29)) & 7) === 0;
+      g += qY(d, x0, x1, z0, z1, `fill="url(#${lit ? 'litW' : 'glassL'})"`);
     }
-    // หน้าต่างผนังขวา
     const colsR = Math.max(2, Math.round(d * 1.15)), cwR = d / colsR;
     for (let f = 0; f < F; f++) for (let j = 0; j < colsR; j++){
       const y0 = j * cwR + cwR * .2, y1 = (j + 1) * cwR - cwR * .2, z0 = f * fh + .2, z1 = f * fh + fh - .16;
       const lit = ((rnd >> ((f * 5 + j + 3) % 29)) & 7) === 0;
-      g += poly([[w, y0, z0], [w, y1, z0], [w, y1, z1], [w, y0, z1]], `fill="url(#${lit ? 'litW' : 'glassR'})"`);
+      g += qX(w, y0, y1, z0, z1, `fill="url(#${lit ? 'litW' : 'glassR'})"`);
     }
-    // ประตูกระจกและกันสาด
-    const dx0 = w * .62, dx1 = w * .86;
-    g += poly([[dx0, d, 0], [dx1, d, 0], [dx1, d, .72], [dx0, d, .72]], `fill="${shade(c, -.55)}" fill-opacity=".85"`);
-    g += `<line x1="${P((dx0 + dx1) / 2, d, 0).split(',')[0]}" y1="${P((dx0 + dx1) / 2, d, 0).split(',')[1]}" x2="${P((dx0 + dx1) / 2, d, .72).split(',')[0]}" y2="${P((dx0 + dx1) / 2, d, .72).split(',')[1]}" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/>`;
-    g += poly([[dx0 - .15, d, .82], [dx1 + .15, d, .82], [dx1 + .15, d + .45, .82], [dx0 - .15, d + .45, .82]], `fill="${shade(c, .6)}" stroke="${edge}" stroke-width=".5"`);
-    // ป้ายชื่ออาคารบนผนัง (ฉายลงระนาบผนังแบบไอโซเมตริก)
-    const [tx, ty] = P(.32, d, .16).split(',').map(Number);
-    g += `<g transform="matrix(${COS * S_},${SIN * S_},0,${S_},${tx},${ty})"><text x="0" y="0" font-family='${FONT_DISPLAY}' font-weight="700" font-size=".66" fill="#fff">${esc(b.id)}</text></g>`;
-    // ห้องบันไดบนหลังคา + เสาสัญญาณ
-    const rx = w * .62, ry = d * .3, rw = .9, rd = .8, rh = .55;
-    g += poly([[rx, ry + rd, h], [rx + rw, ry + rd, h], [rx + rw, ry + rd, h + rh], [rx, ry + rd, h + rh]], `fill="${shade(c, .1)}" stroke="${edge}" stroke-width=".5"`);
-    g += poly([[rx + rw, ry, h], [rx + rw, ry + rd, h], [rx + rw, ry + rd, h + rh], [rx + rw, ry, h + rh]], `fill="${shade(c, -.2)}" stroke="${edge}" stroke-width=".5"`);
-    g += poly([[rx, ry, h + rh], [rx + rw, ry, h + rh], [rx + rw, ry + rd, h + rh], [rx, ry + rd, h + rh]], `fill="${shade(c, .5)}" stroke="${edge}" stroke-width=".5"`);
+    g += qY(d, doorX0, doorX1, .12, .74, `fill="${shade(c, -.55)}" fill-opacity=".88"`);
+    g += ln([(doorX0 + doorX1) / 2, d, .12], [(doorX0 + doorX1) / 2, d, .74], 'stroke="#fff" stroke-opacity=".5" stroke-width=".7"');
+    g += box(doorX0 - .15, d, .82, doorX1 + .15, d + .5, .9, shade(c, .55));
+    const [tx, ty] = XY(.3, d, .2);
+    g += `<g transform="matrix(${r1(COS * S_)},${r1(SIN * S_)},0,${S_},${tx},${ty})"><text x="0" y="0" font-family='${FONT_DISPLAY}' font-weight="700" font-size=".62" fill="#fff">${esc(b.id)}</text></g>`;
+    if (F >= 2) g += box(w * .62, d * .3, h, w * .62 + .9, d * .3 + .8, h + .5, shade(c, .1));
   }
 
-  // เสาอากาศและคลื่นสัญญาณ (หันหาผู้ชม)
-  const [ax, ay] = P(w * .35, d * .45, h).split(',').map(Number);
-  const wy = ay - ISO.mast;
-  const op = i => construct ? .14 : (level >= [0, .08, .3][i] ? 1 : .2);
-  g += `<line x1="${ax}" y1="${ay}" x2="${ax}" y2="${wy}" stroke="${shade(c, -.35)}" stroke-width="1.6" stroke-linecap="round"/>`;
-  g += `<circle cx="${ax}" cy="${wy}" r="2.4" fill="${shade(c, -.2)}"/>`;
-  [[7, 'w1'], [13, 'w2'], [ISO.wave, 'w3']].forEach(([r, cls], i) => {
-    const a = 0.82, x1 = (ax - r * Math.sin(a)).toFixed(1), x2 = (ax + r * Math.sin(a)).toFixed(1), yy = (wy - r * Math.cos(a)).toFixed(1);
-    g += `<path class="${construct ? '' : 'wave ' + cls}" style="--o:${op(i)}" d="M${x1} ${yy}A${r} ${r} 0 0 1 ${x2} ${yy}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" opacity="${op(i)}"/>`;
+  /* ต้นไม้และเสาไฟด้านหน้า */
+  g += tree(-m + .45, d + m - .45, 1.05) + tree(w + m - .45, d + m - .4, 1.1) + tree(w + m - .4, -m + .6, .9);
+  g += lamp(doorX0 - .35, d + m - .25) + lamp(doorX1 + .35, d + m - .25);
+
+  /* เสาสัญญาณและคลื่น WiFi */
+  const [ax, ay] = XY(modern ? w * .2 : w * .3, d * .5, h);
+  const mast = 15, wy = r1(ay - mast);
+  const op = i => level >= [0.0001, .08, .3][i] ? 1 : .2;
+  g += `<line x1="${ax}" y1="${ay}" x2="${ax}" y2="${wy}" stroke="${shade(c, -.35)}" stroke-width="1.6" stroke-linecap="round"/><circle cx="${ax}" cy="${wy}" r="2.4" fill="${shade(c, -.2)}"/>`;
+  [[7, 'w1'], [13, 'w2'], [19, 'w3']].forEach(([r, cls], i) => {
+    const a = .82, x1 = r1(ax - r * Math.sin(a)), x2 = r1(ax + r * Math.sin(a)), yy = r1(wy - r * Math.cos(a));
+    see(x1, yy - r * (1 - Math.cos(a)) - 2); see(x2, yy);
+    g += `<path class="wave ${cls}" style="--o:${op(i)}" d="M${x1} ${yy}A${r} ${r} 0 0 1 ${x2} ${yy}" fill="none" stroke="${modern ? '#E23A54' : c}" stroke-width="2.6" stroke-linecap="round" opacity="${op(i)}"/>`;
   });
 
-  const label = construct ? `ภาพอาคาร ${b.id} กำลังก่อสร้าง` : `ภาพ 3 มิติ อาคาร ${b.id} สูง ${F} ชั้น`;
-  return `<svg class="bld" viewBox="${VIEWBOX}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${esc(label)}" ${opts.attr || ''}>${g}</svg>`;
+  const pad = 4, vb = `${r1(minX - pad)} ${r1(minY - pad)} ${r1(maxX - minX + pad * 2)} ${r1(maxY - minY + pad * 2)}`;
+  const label = `ภาพ 3 มิติ อาคาร ${b.id}${b.name ? ' ' + b.name : ''} สูง ${F} ชั้น`;
+  return `<svg class="${opts.cls || 'bld'}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(label)}">${g}</svg>`;
 }
 
 /* =====================================================================
@@ -879,7 +1044,10 @@ function renderInsights(){
   const flagRank = flag && flag.total ? rankOf(flag) : 0;
   const withFloors = active.filter(b => b.floorSet);
   const noFloorData = active.filter(b => !b.floorSet).map(b => b.id);
-  const highest = withFloors.length ? Math.max(...withFloors.map(b => b.topFloor)) : 0;
+  const known = withFloors.filter(b => b.floors);
+  const covered = known.reduce((a, b) => a + Math.min(b.floorSet, b.floors), 0), allFloors = known.reduce((a, b) => a + b.floors, 0);
+  const gapB = withFloors.filter(b => b.gaps.length);
+  const gapTxt = joinTH(gapB.map(b => `${b.id} ชั้น ${b.gaps.join(', ')}`));
 
   // เทียบการเข้าชมครั้งก่อน
   let visit = null;
@@ -905,12 +1073,12 @@ function renderInsights(){
     text: multi
       ? `รอบล่าสุด ${thDate(last.d)} เพิ่มจุดใน ${joinTH([...last.b].sort(byBuilding))} ตั้งแต่ ${thDate(first.d)} เพิ่มขึ้นเฉลี่ย ${perMonth.toFixed(1)} จุดต่อเดือน หากรักษาอัตรานี้ คาดว่าจะมีประมาณ ${forecast} จุดใน 12 เดือนข้างหน้า`
       : `ข้อมูลมีรอบการบันทึกเดียว ระบบจะคำนวณอัตราการเติบโตเมื่อมีการบันทึกรอบถัดไป`});
-  if (flag) cards.push({c: flag.color, title: `อาคาร ${flag.id} ${flag.flagship}`, tag: flag.total ? `อันดับ ${flagRank} ของคณะ` : 'กำลังก่อสร้าง',
+  if (flag) cards.push({c: flag.color, title: `อาคาร ${flag.id} ${flag.flagship}`, tag: flag.total ? `อันดับ ${flagRank} ของคณะ` : 'รอข้อมูลจุดติดตั้ง',
     m: `${fmtN(flag.total)}<small>จุด</small>`,
     text: flag.total
       ? `คิดเป็น ${pct(flag.total, total)}% ของคณะ ติดตั้งโดยคณะฯ ${fmtN(flag.fac)} จุด และมหาวิทยาลัย ${fmtN(flag.uni)} จุด`
         + (flagRank > 1 ? ` ยังน้อยกว่าอาคาร ${top.id} อยู่ ${fmtN(top.total - flag.total)} จุด ในฐานะอาคารที่ใหญ่ที่สุด ควรวางแผนขยายให้ครอบคลุมทุกชั้น` : ` และเป็นอาคารที่มีจุดมากที่สุดของคณะแล้ว`)
-      : `ยังไม่มีจุดในระบบ ข้อมูลจะปรากฏทันทีเมื่อเพิ่มรายการของอาคารนี้ในชีต`});
+      : `อาคารพร้อมใช้งาน${flag.floors ? ' ' + flag.floors + ' ชั้น' : ''} ยังไม่มีจุดในระบบ ตัวเลขจะเพิ่มทันทีเมื่อกรอกรายการของอาคารนี้ในชีต`});
   cards.push({c: '#5C5BD4', title: 'การกระจายตัวของจุดบริการ', tag: concentration,
     m: `${pct(top.total, total)}%<small>อยู่ที่ ${top.id}</small>`,
     text: `เฉลี่ย ${avg.toFixed(1)} จุดต่ออาคาร ดัชนีความกระจุกตัว ${hhi.toFixed(2)} (ยิ่งใกล้ 0 ยิ่งกระจายทั่วถึง) ` + (hhi >= 0.4 ? `จุดบริการส่วนใหญ่รวมอยู่ในอาคารเดียว อาคารอื่นอาจได้รับสัญญาณไม่ทั่วถึง` : `การกระจายจุดอยู่ในระดับที่รองรับผู้ใช้ได้หลายอาคาร`)});
@@ -930,8 +1098,9 @@ function renderInsights(){
       ? `อินเทอร์เน็ตเช่าซื้ออยู่ในอาคาร ${joinTH(leaseB.map(b => `${b.id} (${fmtN(b.lease)} จุด)`))} อีก ${fmtN(T.msu)} จุดใช้เครือข่าย MSU ควรติดตามรอบสัญญาเช่าและค่าใช้จ่าย`
       : `ทุกจุดใช้เครือข่าย MSU ไม่มีภาระค่าเช่าอินเทอร์เน็ต`});
   cards.push({c: '#FB8C2C', title: 'ความครอบคลุมรายชั้น', tag: `${withFloors.length} จาก ${active.length} อาคารระบุชั้น`,
-    m: highest ? `ชั้น ${highest}<small>ชั้นสูงสุดที่มีจุดติดตั้ง</small>` : `-<small>ยังไม่มีข้อมูลรายชั้น</small>`,
-    text: (withFloors.length ? 'มีจุดติดตั้ง ' + withFloors.map(b => `${b.id} ${b.floorSet} ชั้น`).join(', ') : 'ยังไม่มีอาคารใดระบุชั้น')
+    m: allFloors ? `${covered}/${allFloors}<small>ชั้นที่มีจุดติดตั้ง (${pct(covered, allFloors)}%)</small>` : `-<small>ยังไม่มีข้อมูลรายชั้น</small>`,
+    text: (withFloors.length ? 'มีจุดติดตั้ง ' + withFloors.map(b => b.floors ? `${b.id} ${b.floorSet}/${b.floors} ชั้น` : `${b.id} ${b.floorSet} ชั้น`).join(', ') : 'ยังไม่มีอาคารใดระบุชั้น')
+      + (gapB.length ? ` ชั้นที่ยังไม่มีจุดบริการ ได้แก่ ${gapTxt}` : '')
       + (noFloorData.length ? ` ส่วนอาคาร ${joinTH(noFloorData)} บันทึกเป็นภาพรวมอาคาร ควรระบุชั้นและห้องเพื่อให้วิเคราะห์ได้ละเอียดขึ้น` : '')});
   const vChanged = visit && (visit.d !== 0 || visit.diffs.length > 0);
   cards.push({c: '#172033', title: 'เทียบกับการเข้าชมครั้งก่อน', tag: visit ? (vChanged ? 'มีการเปลี่ยนแปลง' : 'คงที่') : 'เข้าชมครั้งแรก',
@@ -954,10 +1123,11 @@ function renderInsights(){
   /* ข้อเสนอแนะตามเงื่อนไขข้อมูล */
   const recs = [];
   if (flag && flag.total && flagRank > 1) recs.push(`เร่งขยายจุดบริการในอาคาร ${flag.id} ให้สอดคล้องกับบทบาทอาคารหลักหลังใหม่ที่ใหญ่ที่สุดของคณะ`);
-  if (flag && !flag.total) recs.push(`เตรียมแผนติดตั้ง WiFi อาคาร ${flag.id} ให้พร้อมก่อนเปิดใช้อาคาร`);
+  if (flag && !flag.total) recs.push(`วางแผนติดตั้ง WiFi อาคาร ${flag.id} ให้ครอบคลุม${flag.floors ? 'ทั้ง ' + flag.floors + ' ชั้น' : 'ทุกชั้น'}`);
   if (low.length) recs.push(`สำรวจความต้องการใช้งานในอาคาร ${joinTH(low.map(b => b.id))} ซึ่งมีจุดบริการน้อยกว่าค่าเฉลี่ยอย่างชัดเจน`);
   if (hhi >= 0.4) recs.push(`ลดการพึ่งพาอาคาร ${top.id} โดยกระจายจุดใหม่ไปยังอาคารอื่น เพื่อให้นิสิตและบุคลากรได้รับบริการทั่วถึง`);
   if (T.lease) recs.push(`ทบทวนความคุ้มค่าของอินเทอร์เน็ตเช่าซื้อ ${fmtN(T.lease)} จุด เทียบกับการย้ายไปใช้เครือข่าย MSU`);
+  if (gapB.length) recs.push(`เพิ่มจุดบริการในชั้นที่ยังไม่มีสัญญาณ ได้แก่ ${gapTxt}`);
   if (noFloorData.length) recs.push(`ปรับการบันทึกข้อมูลอาคาร ${joinTH(noFloorData)} ให้ระบุชั้นและห้อง เพื่อใช้วางแผนบำรุงรักษาได้แม่นยำ`);
   const qcN = DATA.filter(r => r.issues.length).length + PARSED.skipped.length;
   if (qcN) recs.push(`ตรวจแก้ข้อมูลในชีต ${qcN} แถวตามรายการตรวจสอบความถูกต้องด้านล่าง`);
@@ -1117,11 +1287,13 @@ function mergeLoc(rows){
     const x = m.get(key) || {loc: r.cleanLoc, net: r.net, prov: r.prov, n: 0, k: 0}; x.n += r.n; x.k++; m.set(key, x); });
   return [...m.values()];
 }
-function floorsHTML(rows){
+function floorsHTML(rows, floors = 0){
   const g = {}, order = {};
   rows.forEach(r => { (g[r.floor] ||= []).push(r); order[r.floor] = r.fnum != null ? r.fnum : (r.floor === 'ทั่วทั้งอาคาร' ? 0 : 99); });
+  if (floors && rows.some(r => r.fnum != null))
+    for (let f = 1; f <= floors; f++){ const k = 'ชั้น ' + f; if (!g[k]){ g[k] = []; order[k] = f; } }
   return `<div class="floors">${Object.keys(g).sort((a, b) => order[a] - order[b]).map(f => `
-    <div class="floor"><h4><span>${esc(f)}</span><span>${fmtN(sum(g[f]))} จุด</span></h4><ul>
+    <div class="floor"${g[f].length ? '' : ' style="border-style:dashed;background:#FAFBFC"'}><h4><span>${esc(f)}</span><span>${fmtN(sum(g[f]))} จุด</span></h4>${g[f].length ? '' : '<p style="margin:0;font-size:13.5px;color:#9A5B00">ยังไม่มีจุดให้บริการในชั้นนี้</p>'}<ul>
       ${mergeLoc(g[f]).map(x => `<li><span>${esc(x.loc)} <span class="badge" style="--c:${C[x.net]}">${SHORT[x.net]}</span>${x.k > 1 ? ` <small style="color:#5F6B80">${x.k} รายการ</small>` : ''}</span><em style="color:${C[x.prov]}">${fmtN(x.n)}</em></li>`).join('')}
     </ul></div>`).join('')}</div>`;
 }
@@ -1130,14 +1302,14 @@ function openBuilding(id){
   const b = S.find(x => x.id === id); if (!b) return;
   const total = TOTALS.total;
   if (!b.total){
-    openModal('อาคาร ' + id + (b.flagship ? ' ' + b.flagship : ''), b.note || 'ยังไม่มีจุดให้บริการ', b.color,
-      `<div class="m-hero">${bld3D(b)}<p>อาคารนี้ยังไม่มีจุดให้บริการ WiFi ในระบบ ข้อมูลจะแสดงอัตโนมัติเมื่อเพิ่มรายการในชีต</p></div>`);
+    openModal('อาคาร ' + id + (b.name ? ' ' + b.name : ''), `${b.floors ? b.floors + ' ชั้น · ' : ''}ยังไม่มีจุดให้บริการในระบบ`, b.color,
+      `<div class="m-hero">${bld3D(b)}<p>อาคารพร้อมใช้งาน ยังไม่มีจุดให้บริการ WiFi ในชีต เมื่อกรอกข้อมูลอาคาร ${esc(id)} ในชีต ตัวเลขบนผัง การ์ด กราฟ และสรุปแนวโน้มจะเพิ่มขึ้นทันทีในการรีเฟรชรอบถัดไป</p></div>`);
     return;
   }
-  openModal(`อาคาร ${id}${b.flagship ? ' ' + b.flagship : ''}`, `${fmtN(b.total)} จุดให้บริการ คิดเป็น ${pct(b.total, total)}% ของคณะ ใน ${b.rooms} ตำแหน่ง`, b.color,
+  openModal(`อาคาร ${id}${b.name ? ' ' + b.name : ''}`, `${b.floors ? b.floors + ' ชั้น · ' : ''}${fmtN(b.total)} จุดให้บริการ คิดเป็น ${pct(b.total, total)}% ของคณะ ใน ${b.rooms} ตำแหน่ง`, b.color,
     `<div class="m-hero">${bld3D(b)}
        <div class="m-stats">${statBox('จุดทั้งหมด', fmtN(b.total), b.color)}${statBox(LABEL.fac, fmtN(b.fac), C.fac)}${statBox(LABEL.uni, fmtN(b.uni), C.uni)}${statBox(LABEL.lease, fmtN(b.lease), C.lease)}${statBox(LABEL.msu, fmtN(b.msu), C.msu)}${statBox('อันดับในคณะ', 1 + S.filter(x => x.total > b.total).length, '#172033')}</div></div>
-     <div class="m-section">ตำแหน่งติดตั้งแยกตามชั้น</div>${floorsHTML(b.rows)}
+     <div class="m-section">ตำแหน่งติดตั้งแยกตามชั้น${b.floors ? ` (อาคาร ${b.floors} ชั้น)` : ''}</div>${floorsHTML(b.rows, b.floors)}
      <div class="m-section">รายการทั้งหมดในอาคาร</div>${miniTable(b.rows)}`);
 }
 function openList(title, rows, color, field = 'n'){
@@ -1186,13 +1358,14 @@ function activate(t){
     document.querySelectorAll('[data-chip]').forEach(c => c.setAttribute('aria-pressed', c.dataset.chip === state.b));
     renderTable(); return;
   }
+  if (t.dataset.latest) return openLatest();
   if (t.dataset.open) return openBuilding(t.dataset.open);
   if (t.dataset.i !== undefined) return openRow(DATA[+t.dataset.i]);
   if (t.dataset.b) return openBuilding(t.dataset.b);
   if (t.dataset.k) return openKpi(t.dataset.k);
 }
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-b],[data-k],[data-chip],tr[data-i],tr[data-open]');
+  const t = e.target.closest('[data-b],[data-k],[data-chip],[data-latest],tr[data-i],tr[data-open]');
   if (t) activate(t);
 });
 document.addEventListener('keydown', e => {
