@@ -82,7 +82,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .map-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:10px}
 .map-head .hint{margin:0}
 .map-wrap{container-type:inline-size}
-.map{position:relative;aspect-ratio:1834/730;border-radius:16px;border:1px solid var(--line);overflow:hidden;
+.map{position:relative;aspect-ratio:1834/780;border-radius:16px;border:1px solid var(--line);overflow:hidden;
   background:linear-gradient(#EEF2F8 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#EEF2F8 1px,transparent 1px) 0 0/44px 44px,
   radial-gradient(120% 90% at 15% 0%,#F2F7FF 0%,#fff 55%),radial-gradient(80% 80% at 100% 100%,#FFF1F4 0%,transparent 60%)}
 .node{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--d) * 1%);aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:none;z-index:2}
@@ -97,10 +97,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .node .pct svg{width:1.1em;height:1.1em}
 .node .new{position:absolute;top:4%;left:-4%;background:#fff;color:var(--c);border:1.5px solid var(--c);font-weight:700;font-size:clamp(10px,.62cqw,12px);padding:1px 8px;border-radius:20px;white-space:nowrap}
 .node .lbl{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;line-height:1.2}
-.node .lbl span{display:block;font-size:clamp(11px,.72cqw,14px);color:var(--muted)}
+.node .lbl > span:first-child{display:block;font-size:clamp(11px,.72cqw,14px);color:var(--muted)}
 .node .lbl b{font-family:var(--display);font-size:clamp(18px,1.55cqw,30px);color:var(--c);font-variant-numeric:tabular-nums}
 .node .lbl b small{font-size:.5em;color:var(--muted);margin-left:3px;font-weight:600}
 .node.empty .lbl b{color:var(--muted)}
+.node .split{display:flex;width:clamp(72px,5.4cqw,118px);height:6px;margin:3px auto 3px;border-radius:3px;overflow:hidden;background:#E9EDF4}
+.node .split i{display:block;height:100%}
+.node .split-t{display:block;font-size:clamp(10px,.62cqw,12px);color:var(--muted)}
+.node .split-t em{font-style:normal;font-weight:600}
+.map-legend .badge{margin:0 2px;vertical-align:1px}
 .map-card{position:absolute;z-index:3;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 36px -24px rgba(23,32,51,.45);padding:clamp(10px,.9cqw,18px)}
 .map-sum{left:2.2%;top:4%;width:19%}
 .map-sum .ttl{display:flex;align-items:center;gap:10px}
@@ -126,20 +131,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @container (max-width:1100px){
   .map{aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px 10px;padding:12px}
   .map-card{position:static;width:auto;grid-column:1/-1}
-  .node{position:relative;left:auto;top:auto;transform:none;width:min(150px,74%);margin:14px auto 78px;justify-self:center}
-  .node .pct{font-size:11px}.node .lbl{white-space:normal;width:130%}.node .lbl span{font-size:12px}.node .lbl b{font-size:22px}
+  .node{position:relative;left:auto;top:auto;transform:none;width:min(150px,74%);margin:14px auto 104px;justify-self:center}
+  .node .pct{font-size:11px}.node .lbl{white-space:normal;width:130%}.node .lbl > span:first-child{font-size:12px}.node .lbl b{font-size:22px}.node .split{width:96px}
   .map-sum .ttl b{font-size:14px}.map-sum .big{font-size:36px}.map-sum li button,.map-sum .cap,.map-latest .k{font-size:12.5px}
   .map-latest .v{font-size:24px}
 }
 
 /* Main grid */
-.main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,2.1fr) minmax(320px,1.15fr);gap:14px;margin-top:14px}
+.main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.25fr) minmax(0,1.25fr);gap:14px;margin-top:14px;align-items:stretch}
+.panel.fill{display:flex;flex-direction:column}
+.panel.fill .chart-box{flex:1;min-height:300px}
 .panel{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;min-width:0}
 .panel h2{font-family:var(--display);font-weight:600;font-size:16.5px;margin:0 0 2px}
 .panel .hint{font-size:12.5px;color:var(--muted);margin:0 0 10px}
 .stack{display:flex;flex-direction:column;gap:14px;min-width:0}
 .chart-box{position:relative;height:250px}
-.chart-box.tall{height:290px}
+.chart-box canvas{position:absolute;left:0;top:0}
 .chart-empty{position:absolute;inset:0;display:none;place-items:center;color:var(--muted);font-size:13.5px;text-align:center;padding:12px}
 .no-chart .chart-empty{display:grid}
 
@@ -149,26 +156,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ratio-head b{font-family:var(--display)}
 .ratio-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--soft)}
 .ratio-bar i{display:block;height:100%}
-
-/* Building tiles */
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{--c:#999;position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;min-height:262px;transition:border-color .15s,box-shadow .15s}
-.tile:hover{border-color:var(--c);box-shadow:0 10px 26px -16px var(--c)}
-.tile>span{display:block}
-.tile-head{display:flex!important;justify-content:space-between;align-items:center}
-.tile-id{font-family:var(--display);font-weight:700;font-size:20px;color:var(--c)}
-.tile-share{font-size:12px;font-weight:600;background:color-mix(in srgb,var(--c) 14%,#fff);color:color-mix(in srgb,var(--c) 70%,#000);padding:2px 8px;border-radius:20px}
-.tile svg.bld{display:block;width:100%;height:150px;margin:-2px 0 0}
-.tile-name{font-size:12px;color:var(--muted);margin-top:-4px}
-.tile-num{font-family:var(--display);font-weight:700;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
-.tile-num small{font-size:14px;color:var(--muted);font-weight:600;margin-left:4px}
-.mini{display:flex!important;height:8px;border-radius:4px;overflow:hidden;background:var(--soft)}
-.mini i{height:100%}
-.mini-legend{display:flex!important;justify-content:space-between;font-size:12px;color:var(--muted)}
-.tile.flag{border:2px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 8%,#fff),#fff 65%)}
-.tile.flag .tile-num{color:var(--c)}
-.flag-badge{position:absolute;top:-11px;left:14px;background:var(--c);color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:20px;box-shadow:0 4px 10px -4px var(--c)}
-.tile.empty .tile-num{color:var(--muted)}
 
 /* Table */
 .table-panel{margin-top:14px}
@@ -268,11 +255,11 @@ dialog[open]{animation:pop .22s ease-out}
 .wave.w2{animation-delay:.25s}.wave.w3{animation-delay:.5s}
 @keyframes wave{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * .45)}}
 
-@media (max-width:1500px){.main{grid-template-columns:minmax(280px,1fr) minmax(0,2fr)}.main>.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
-@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.main{grid-template-columns:1fr}.main>.right{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.actions{margin-left:0;width:100%}.clock{display:none}.dl{grid-template-columns:1fr}.tile{min-height:236px}.tile svg.bld{height:124px}.m-hero{grid-template-columns:1fr}.m-hero svg{max-height:170px}}
+@media (max-width:1500px){.main{grid-template-columns:minmax(280px,1fr) minmax(0,1.4fr)}.main>.timeline-panel{grid-column:1/-1}.timeline-panel .chart-box{min-height:280px}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.main{grid-template-columns:1fr}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.actions{margin-left:0;width:100%}.clock{display:none}.dl{grid-template-columns:1fr}.m-hero{grid-template-columns:1fr}.m-hero svg{max-height:170px}.panel.fill .chart-box{min-height:260px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header.top .actions,.toolbar,.loading,.spectrum-legend,#btnCopy{display:none!important}header.top{position:static}.tscroll{max-height:none;overflow:visible}.panel,.tile,.kpi,.icard{break-inside:avoid}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header.top .actions,.toolbar,.loading,.spectrum-legend,#btnCopy{display:none!important}header.top{position:static}.tscroll{max-height:none;overflow:visible}.panel,.node,.kpi,.icard{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -328,7 +315,8 @@ dialog[open]{animation:pop .22s ease-out}
   <section class="panel map-panel" aria-labelledby="mapTitle">
     <div class="map-head">
       <h2 id="mapTitle">ผังจุดให้บริการสัญญาณ WiFi รายอาคาร</h2>
-      <p class="hint">ขนาดวงกลมเทียบขนาดอาคารจริง ตัวเลขคือจำนวนจุดให้บริการ คลิกอาคารเพื่อดูรายละเอียด</p>
+      <p class="hint map-legend">ขนาดวงกลมเทียบขนาดอาคารจริง ตัวเลขคือจำนวนจุดให้บริการ แถบใต้ตัวเลขคือผู้ติดตั้ง
+        <span class="badge" style="--c:#1E6BFF"><i></i>คณะวิศวกรรมศาสตร์</span><span class="badge" style="--c:#F0A400"><i></i>มหาวิทยาลัยมหาสารคาม</span> คลิกอาคารเพื่อดูรายละเอียดรายชั้น</p>
     </div>
     <div class="map-wrap"><div class="map" id="map"></div></div>
   </section>
@@ -347,23 +335,16 @@ dialog[open]{animation:pop .22s ease-out}
       </div>
     </div>
 
-    <div class="panel">
-      <h2>อาคารและจุดให้บริการ</h2>
-      <p class="hint">คลิกอาคารเพื่อดูตำแหน่งติดตั้งแยกตามชั้น ภาพอาคารแสดงจำนวนชั้นจริง คลื่นสัญญาณเข้มตามจำนวนจุด</p>
-      <div class="tiles" id="tiles"></div>
+    <div class="panel fill">
+      <h2>ผู้ติดตั้งแยกตามอาคาร</h2>
+      <p class="hint">เปรียบเทียบจำนวนจุดของคณะฯ และมหาวิทยาลัยระหว่างอาคาร คลิกแท่งเพื่อดูรายละเอียด</p>
+      <div class="chart-box"><canvas id="stackBar" role="img" aria-label="กราฟแท่งผู้ติดตั้งแยกตามอาคาร"></canvas><div class="chart-empty">โหลดไลบรารีกราฟไม่สำเร็จ</div></div>
     </div>
 
-    <div class="stack right">
-      <div class="panel">
-        <h2>ผู้ติดตั้งแยกตามอาคาร</h2>
-        <p class="hint">จำนวนจุดของคณะฯ และมหาวิทยาลัยในแต่ละอาคาร</p>
-        <div class="chart-box tall"><canvas id="stackBar" role="img" aria-label="กราฟแท่งผู้ติดตั้งแยกตามอาคาร"></canvas><div class="chart-empty">โหลดไลบรารีกราฟไม่สำเร็จ</div></div>
-      </div>
-      <div class="panel">
-        <h2>การติดตั้งตามช่วงเวลา</h2>
-        <p class="hint">จำนวนจุดที่บันทึกในแต่ละวันที่ และยอดสะสม</p>
-        <div class="chart-box"><canvas id="timeline" role="img" aria-label="กราฟการติดตั้งตามช่วงเวลา"></canvas><div class="chart-empty">โหลดไลบรารีกราฟไม่สำเร็จ</div></div>
-      </div>
+    <div class="panel fill timeline-panel">
+      <h2>การติดตั้งตามช่วงเวลา</h2>
+      <p class="hint">จำนวนจุดที่บันทึกในแต่ละวันที่ และยอดสะสม คลิกแท่งเพื่อดูรายการ</p>
+      <div class="chart-box"><canvas id="timeline" role="img" aria-label="กราฟการติดตั้งตามช่วงเวลา"></canvas><div class="chart-empty">โหลดไลบรารีกราฟไม่สำเร็จ</div></div>
     </div>
   </section>
 
@@ -461,7 +442,7 @@ const BUILDINGS = [
 ];
 const FLOORS_OF = id => (BUILDINGS.find(b => b.id === id) || {}).floors || 0;
 /* ตำแหน่งสำรองบนผังสำหรับอาคารใหม่ที่ยังไม่กำหนดตำแหน่ง */
-const MAP_SLOTS = [{x:27.5, y:30, d:7.5}, {x:52, y:13, d:7}];
+const MAP_SLOTS = [{x:27.5, y:30, d:7.5}, {x:52, y:13, d:7}, {x:71, y:44, d:7}];
 const EXTRA_COLORS = ['#C2185B', '#00897B', '#6D4C41', '#3949AB', '#7CB342'];
 const C = {fac:'#1E6BFF', uni:'#F0A400', lease:'#E8457A', msu:'#12A89D'};
 const LABEL = {fac:'คณะวิศวกรรมศาสตร์', uni:'มหาวิทยาลัยมหาสารคาม', lease:'อินเทอร์เน็ตเช่าซื้อ', msu:'อินเทอร์เน็ต MSU'};
@@ -572,7 +553,7 @@ function parseSheet(text){
     const loc = String(c[col.loc] || '').trim();
     const n = num(c[col.n]);
     if (!b || n <= 0){
-      res.skipped.push({row: sheetRow, why: !b ? 'ไม่ระบุอาคาร' : 'จำนวนจุดเป็น 0 หรือว่าง', loc});
+      res.skipped.push({row: sheetRow, why: !b ? 'ไม่ระบุอาคาร' : (n < 0 ? 'จำนวนจุดติดลบ' : 'จำนวนจุดเป็น 0 หรือว่าง'), loc});
       continue;
     }
     const raw = {fac: num(c[col.fac]), uni: num(c[col.uni]), lease: num(c[col.lease]), msu: num(c[col.msu])};
@@ -599,7 +580,7 @@ function parseSheet(text){
     const r = {row: sheetRow, date: dateRaw, dateObj, b, loc, cleanLoc: clean, n, fac, uni, lease, msu, byUniNote,
       floor: fi.floor, fnum: fi.fnum, issues,
       prov: uni > fac ? 'uni' : 'fac', net: lease > msu ? 'lease' : 'msu'};
-    r.hay = [b, loc, clean, r.floor, dateRaw, LABEL[r.prov], LABEL[r.net]].join(' ').toLowerCase();
+    r.hay = [b, loc, clean, r.floor, dateRaw, fac ? LABEL.fac : '', uni ? LABEL.uni : '', lease ? LABEL.lease : '', msu ? LABEL.msu : ''].join(' ').toLowerCase();
     res.rows.push(r);
   }
   res.rows.forEach((r, i) => r.i = i);
@@ -611,6 +592,7 @@ function parseSheet(text){
    ===================================================================== */
 let DATA = [], PARSED = null, S = [], BLIST = [], TOTALS = null, SIG = null, SRC = null;
 let charts = {}, firstRender = true, lastFetch = null, lastAttempt = 0, inflight = null;
+let CACHED_TEXT = null, CACHE_AT = null, EXPORT_SKIP_SIG = null, RENDER_DAY = null, DATES = null;
 const state = {b: 'ALL', q: '', prov: 'ALL', net: 'ALL'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -659,13 +641,18 @@ function load(){
       let text = await fetchCSV(GVIZ_URL), parsed = parseSheet(text);
       /* gviz อาจล้างค่าในคอลัมน์ที่ชนิดข้อมูลปนกัน (เช่น วันที่บางช่องเป็นข้อความ)
          หากพบแถวไม่มีวันที่ ลองอ่านแบบส่งออกตรงซึ่งคงค่าตามที่แสดงในชีต */
-      if (parsed.undatedCells > 0){
+      const gsig = signature(parsed.rows);
+      if (parsed.undatedCells > 0 && gsig !== EXPORT_SKIP_SIG){      // ลองครั้งเดียวต่อชุดข้อมูล ไม่ดึงซ้ำทุกรอบ
         try { const t2 = await fetchCSV(EXPORT_URL), p2 = parseSheet(t2);
-          if (p2.rows.length >= parsed.rows.length && p2.undatedCells < parsed.undatedCells){ text = t2; parsed = p2; } } catch (e) {}
+          if (p2.rows.length >= parsed.rows.length && p2.undatedCells < parsed.undatedCells){ text = t2; parsed = p2; }
+          else EXPORT_SKIP_SIG = gsig;
+        } catch (e) { EXPORT_SKIP_SIG = gsig; }
       }
       if (!parsed.rows.length) throw new Error('ไม่พบข้อมูลในชีต');
       lastFetch = new Date();
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({text, at: lastFetch.getTime()})); } catch (e) {}
+      if (text !== CACHED_TEXT){                                       // บันทึกลงเบราว์เซอร์เฉพาะเมื่อข้อมูลเปลี่ยน
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({text, at: lastFetch.getTime()})); CACHED_TEXT = text; } catch (e) {}
+      }
       apply(parsed, 'live');
       setStatus('ok', 'ข้อมูลล่าสุด ' + thTime(lastFetch) + ' น.');
       saveVisit();
@@ -673,10 +660,11 @@ function load(){
       console.warn('Google Sheets:', err);
       if (!DATA.length){
         const c = readCache();
-        if (c){ apply(parseSheet(c.text), 'cache'); setStatus('warn', `เชื่อมต่อชีตไม่สำเร็จ แสดงข้อมูลที่บันทึกไว้เมื่อ ${thDT(new Date(c.at))} น.`); }
+        if (c){ CACHED_TEXT = c.text; CACHE_AT = c.at; apply(parseSheet(c.text), 'cache'); setStatus('warn', `เชื่อมต่อชีตไม่สำเร็จ แสดงข้อมูลที่บันทึกไว้เมื่อ ${thDT(new Date(c.at))} น.`); }
         else { apply(parseSheet(snapshotCSV()), 'snapshot'); setStatus('warn', 'เชื่อมต่อชีตไม่สำเร็จ แสดงข้อมูลสำรอง ณ 20 มี.ค. 2569'); }
       } else {
-        setStatus('warn', `เชื่อมต่อชีตไม่สำเร็จ แสดงข้อมูลล่าสุด${lastFetch ? ' เมื่อ ' + thTime(lastFetch) + ' น.' : 'ที่มีอยู่'}`);
+        setStatus('warn', lastFetch ? `เชื่อมต่อชีตไม่สำเร็จ แสดงข้อมูลล่าสุดเมื่อ ${thTime(lastFetch)} น.`
+          : CACHE_AT ? `เชื่อมต่อชีตไม่สำเร็จ แสดงข้อมูลที่บันทึกไว้เมื่อ ${thDT(new Date(CACHE_AT))} น.` : 'เชื่อมต่อชีตไม่สำเร็จ แสดงข้อมูลสำรอง ณ 20 มี.ค. 2569');
       }
     } finally {
       inflight = null; btn.disabled = false; btn.classList.remove('busy');
@@ -694,7 +682,7 @@ function apply(parsed, src){
   const sig = signature(parsed.rows);
   const prevSrc = SRC, prevTotal = TOTALS ? TOTALS.total : null;
   SRC = src;
-  if (sig === SIG){ updateInsMeta(); return; }
+  if (sig === SIG){ if (dkey(new Date()) !== RENDER_DAY) renderInsights(); else updateInsMeta(); return; }
   const changed = SIG !== null && prevSrc === 'live' && src === 'live';
   PARSED = parsed; DATA = parsed.rows; SIG = sig;
   render();
@@ -724,6 +712,7 @@ function computeSummary(){
   const total = sum(DATA);
   TOTALS = {total, fac: sum(DATA, 'fac'), uni: sum(DATA, 'uni'), lease: sum(DATA, 'lease'), msu: sum(DATA, 'msu'),
     active: S.filter(b => b.total > 0).length, max: Math.max(1, ...S.map(b => b.total))};
+  DATES = null;
 }
 
 function countUp(el, to){
@@ -766,24 +755,6 @@ function render(){
     </div></div>`;
   $('#ratioBody').innerHTML = ratio('ผู้ติดตั้งอุปกรณ์', T.fac, T.uni, 'fac', 'uni') + ratio('ประเภทอินเทอร์เน็ต', T.lease, T.msu, 'lease', 'msu');
 
-  /* การ์ดอาคาร เรียงตามเลขอาคาร */
-  $('#tiles').innerHTML = S.map(b => {
-    const id = esc(b.id), flag = b.flagship ? `<span class="flag-badge">${esc(b.flagship)}</span>` : '';
-    const name = `<span class="tile-name">${b.name && !b.flagship ? esc(b.name) + ' · ' : ''}${b.floors ? b.floors + ' ชั้น' : ''}</span>`;
-    if (!b.total) return `<button type="button" class="tile empty${b.flagship ? ' flag' : ''}" style="--c:${b.color}" data-b="${id}" aria-label="อาคาร ${id} ยังไม่มีจุดให้บริการ">
-      ${flag}<span class="tile-head"><span class="tile-id">${id}</span><span class="tile-share">0%</span></span>${name}
-      ${bld3D(b)}
-      <span class="tile-num">0<small>จุด</small></span>
-      <span class="mini"></span>
-      <span class="mini-legend"><span>รอข้อมูลจุดติดตั้งจากชีต</span></span></button>`;
-    return `<button type="button" class="tile${b.flagship ? ' flag' : ''}" style="--c:${b.color}" data-b="${id}" aria-label="อาคาร ${id} ${fmtN(b.total)} จุด">
-      ${flag}<span class="tile-head"><span class="tile-id">${id}</span><span class="tile-share">${pct(b.total, total)}%</span></span>${name}
-      ${bld3D(b)}
-      <span class="tile-num">${fmtN(b.total)}<small>จุด</small></span>
-      <span class="mini"><i style="width:${pct(b.fac, b.fac + b.uni)}%;background:${C.fac}"></i><i style="width:${pct(b.uni, b.fac + b.uni)}%;background:${C.uni}"></i></span>
-      <span class="mini-legend"><span>คณะฯ ${fmtN(b.fac)}</span><span>มหาวิทยาลัย ${fmtN(b.uni)}</span></span></button>`;
-  }).join('');
-
   renderMap();
   renderCharts();
   renderChips();
@@ -812,12 +783,14 @@ function renderMap(){
   const nodes = S.map(b => {
     const pos = b.map || MAP_SLOTS[slot++]; if (!pos) return '';
     const id = esc(b.id);
-    return `<button type="button" class="node${b.total ? '' : ' empty'}" style="--c:${b.color};--x:${pos.x};--y:${pos.y};--d:${pos.d}" data-b="${id}" aria-label="WiFi ${id} ${fmtN(b.total)} จุด">
+    return `<button type="button" class="node${b.total ? '' : ' empty'}" style="--c:${b.color};--x:${pos.x};--y:${pos.y};--d:${pos.d}" data-b="${id}" aria-label="WiFi ${id} ${fmtN(b.total)} จุด คณะวิศวกรรมศาสตร์ ${fmtN(b.fac)} มหาวิทยาลัย ${fmtN(b.uni)}">
       <span class="ring" aria-hidden="true"></span>
       ${bld3D(b, {cls: 'nb'})}
       <span class="pct">${WIFI_S}${pct(b.total, T.total)}%</span>
       ${b.flagship ? '<span class="new">ใหม่</span>' : ''}
-      <span class="lbl"><span>WiFi ${id}${b.name ? ' · ' + esc(b.name) : ''}</span><b>${fmtN(b.total)}<small>จุด</small></b></span>
+      <span class="lbl"><span>WiFi ${id}${b.name ? ' · ' + esc(b.name) : ''}</span><b>${fmtN(b.total)}<small>จุด</small></b>
+        <span class="split" aria-hidden="true">${b.fac + b.uni ? `<i style="width:${pct(b.fac, b.fac + b.uni)}%;background:${C.fac}"></i><i style="width:${pct(b.uni, b.fac + b.uni)}%;background:${C.uni}"></i>` : ''}</span>
+        <span class="split-t">${b.total ? `<em style="color:${C.fac}">คณะฯ ${fmtN(b.fac)}</em> · <em style="color:#B87700">มหาวิทยาลัย ${fmtN(b.uni)}</em>` : 'รอข้อมูลจากชีต'}</span></span>
     </button>`;
   }).join('');
   const ranked = [...S].sort((a, b) => b.total - a.total || byBuilding(a.id, b.id));
@@ -830,11 +803,11 @@ function renderMap(){
   const {g, keys} = groupByDate();
   let latest = '';
   if (keys.length){
-    const L = g[keys[keys.length - 1]];
+    const L = g[keys[keys.length - 1]], one = keys.length === 1;
     latest = `<button type="button" class="map-card map-latest" data-latest="1">
-      <span class="k">รอบบันทึกล่าสุด ${thDate(L.d)}</span>
-      <span class="v">+${fmtN(L.n)}<small>จุด</small></span>
-      <span class="chips2">${[...L.b].sort(byBuilding).map(id => `<span class="badge" style="--c:${colorOf(id)}"><i></i>${esc(id)} +${fmtN(sum(L.rows.filter(r => r.b === id)))}</span>`).join('')}</span>
+      <span class="k">${one ? 'บันทึกข้อมูลเมื่อ' : 'รอบบันทึกล่าสุด'} ${thDate(L.d)}</span>
+      <span class="v">${one ? '' : '+'}${fmtN(L.n)}<small>จุด</small></span>
+      <span class="chips2">${[...L.b].sort(byBuilding).map(id => `<span class="badge" style="--c:${colorOf(id)}"><i></i>${esc(id)} ${one ? '' : '+'}${fmtN(sum(L.rows.filter(r => r.b === id)))}</span>`).join('')}</span>
     </button>`;
   }
   $('#map').innerHTML = sumCard + latest + nodes;
@@ -997,22 +970,24 @@ function toast(msg){
 const joinTH = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' และ ' + a[a.length - 1];
 function updateInsMeta(){
   if (!PARSED) return;
-  const dated = new Set(DATA.filter(r => r.dateObj).map(r => dkey(r.dateObj))).size;
+  const dated = groupByDate().keys.length;
   $('#insMeta').textContent = `ประมวลผลอัตโนมัติเมื่อ ${thDT(new Date())} น. จาก ${DATA.length} รายการ ${dated} รอบการบันทึก`;
 }
 
 function groupByDate(){
+  if (DATES) return DATES;
   const g = {}; let undated = 0;
   DATA.forEach(r => {
     if (!r.dateObj){ undated += r.n; return; }
     const k = dkey(r.dateObj); (g[k] ||= {d: r.dateObj, n: 0, b: new Set(), rows: []});
     g[k].n += r.n; g[k].b.add(r.b); g[k].rows.push(r);
   });
-  return {g, keys: Object.keys(g).sort(), undated};
+  return (DATES = {g, keys: Object.keys(g).sort(), undated});
 }
 
 function renderInsights(){
   const T = TOTALS, total = T.total;
+  RENDER_DAY = dkey(new Date());
   const active = S.filter(b => b.total);
   updateInsMeta();
   renderQC();
@@ -1421,7 +1396,7 @@ function init(){
   const c = readCache();
   if (c){
     const p = parseSheet(c.text);
-    if (p.rows.length){ apply(p, 'cache'); setStatus('sync', 'กำลังอัปเดตจาก Google Sheets'); $('#loading').classList.add('hide'); }
+    if (p.rows.length){ CACHED_TEXT = c.text; CACHE_AT = c.at; apply(p, 'cache'); setStatus('sync', 'กำลังอัปเดตจาก Google Sheets'); $('#loading').classList.add('hide'); }
   }
   load();
   setInterval(() => { if (!document.hidden) load(); }, REFRESH_MS);
