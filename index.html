@@ -138,9 +138,42 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 
 /* Main grid */
-.main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.25fr) minmax(0,1.25fr);gap:14px;margin-top:14px;align-items:stretch}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:stretch}
 .panel.fill{display:flex;flex-direction:column}
-.panel.fill .chart-box{flex:1;min-height:300px}
+.panel.fill .chart-box{flex:1;min-height:220px}
+/* แผงหลัก: สัดส่วนรายอาคาร */
+.panel.feature{border-top:4px solid var(--red);padding:18px 20px}
+.feature h2{font-size:19px}
+.feat-body{display:grid;grid-template-columns:minmax(190px,250px) 1fr;gap:20px;align-items:center}
+.donut-box{height:240px}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rank button{display:grid;grid-template-columns:10px 40px 1fr 34px 50px;align-items:center;gap:10px;width:100%;border:0;background:none;padding:5px 6px;border-radius:8px;text-align:left;font-size:14px}
+.rank button:hover{background:var(--soft)}
+.rank i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.rank .rid{font-weight:600}
+.rank .rbar{height:8px;border-radius:4px;background:#EEF1F6;overflow:hidden}
+.rank .rbar em{display:block;height:100%;border-radius:4px;background:var(--c)}
+.rank b{font-family:var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.rank small{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.rank .zero{opacity:.55}
+.feat-foot{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:12px;padding-top:6px;border-top:1px solid var(--line)}
+/* ผู้ติดตั้งแยกตามอาคาร */
+.inst-sum{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.inst-list{display:flex;flex-direction:column}
+.ihead,.irow{display:grid;grid-template-columns:52px 34px 28px 1fr 28px;align-items:center;gap:8px}
+.ihead{font-size:11.5px;color:var(--muted);padding:0 6px 4px;border-bottom:1px solid var(--line)}
+.ihead span:nth-child(2){text-align:right}.ihead .ih3{grid-column:3/-1;display:flex;justify-content:space-between}.ihead .ih3 b{font-weight:500}.ihead .ih3 b:first-child{color:#1E6BFF}.ihead .ih3 b:last-child{color:#B87700}
+.irow{border:0;background:none;width:100%;padding:7px 6px;border-radius:8px;text-align:left;font-size:13.5px;border-bottom:1px solid #F1F3F8}
+.irow:hover{background:var(--soft)}
+.iid{display:flex;align-items:center;gap:6px;font-weight:600}
+.iid i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.itot{font-family:var(--display);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ifac,.iuni{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.ifac{text-align:right;color:#1E6BFF}.iuni{color:#B87700}
+.ibar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#EEF1F6}
+.ibar em{display:block;height:100%}.ibar .f{background:var(--fac)}.ibar .u{background:var(--uni)}
+.ibar span{font-size:11px;color:var(--muted);line-height:12px;padding-left:8px}
+.irow.zero{color:var(--muted)}
 .panel{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;min-width:0}
 .panel h2{font-family:var(--display);font-weight:600;font-size:16.5px;margin:0 0 2px}
 .panel .hint{font-size:12.5px;color:var(--muted);margin:0 0 10px}
@@ -255,11 +288,11 @@ dialog[open]{animation:pop .22s ease-out}
 .wave.w2{animation-delay:.25s}.wave.w3{animation-delay:.5s}
 @keyframes wave{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * .45)}}
 
-@media (max-width:1500px){.main{grid-template-columns:minmax(280px,1fr) minmax(0,1.4fr)}.main>.timeline-panel{grid-column:1/-1}.timeline-panel .chart-box{min-height:280px}}
+@media (max-width:1500px){.main{grid-template-columns:1fr 1fr}.main>.feature{grid-column:1/-1}}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.main{grid-template-columns:1fr}}
-@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.actions{margin-left:0;width:100%}.clock{display:none}.dl{grid-template-columns:1fr}.m-hero{grid-template-columns:1fr}.m-hero svg{max-height:170px}.panel.fill .chart-box{min-height:260px}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.actions{margin-left:0;width:100%}.clock{display:none}.dl{grid-template-columns:1fr}.m-hero{grid-template-columns:1fr}.m-hero svg{max-height:170px}.panel.fill .chart-box{min-height:240px}.feat-body{grid-template-columns:1fr}.feat-foot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header.top .actions,.toolbar,.loading,.spectrum-legend,#btnCopy{display:none!important}header.top{position:static}.tscroll{max-height:none;overflow:visible}.panel,.node,.kpi,.icard{break-inside:avoid}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header.top .actions,.toolbar,.loading,.spectrum-legend,#btnCopy{display:none!important}header.top{position:static}.tscroll{max-height:none;overflow:visible}.panel,.node,.kpi,.icard,.irow{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -322,28 +355,26 @@ dialog[open]{animation:pop .22s ease-out}
   </section>
 
   <section class="main">
-    <div class="stack">
-      <div class="panel">
-        <h2>สัดส่วนจุดให้บริการรายอาคาร</h2>
-        <p class="hint">คลิกที่ชิ้นกราฟเพื่อดูรายละเอียดอาคาร</p>
-        <div class="chart-box"><canvas id="donut" role="img" aria-label="กราฟโดนัทจุดให้บริการรายอาคาร"></canvas><div class="chart-empty">โหลดไลบรารีกราฟไม่สำเร็จ ข้อมูลในการ์ดและตารางยังถูกต้องครบถ้วน</div></div>
+    <div class="panel feature">
+      <h2>สัดส่วนจุดให้บริการรายอาคาร</h2>
+      <p class="hint">คลิกชิ้นกราฟหรือชื่ออาคารเพื่อดูรายละเอียด</p>
+      <div class="feat-body">
+        <div class="chart-box donut-box"><canvas id="donut" role="img" aria-label="กราฟโดนัทจุดให้บริการรายอาคาร"></canvas><div class="chart-empty">โหลดไลบรารีกราฟไม่สำเร็จ รายการด้านข้างยังถูกต้องครบถ้วน</div></div>
+        <ol class="rank" id="rank" aria-label="อันดับจุดให้บริการรายอาคาร"></ol>
       </div>
-      <div class="panel" id="ratios">
-        <h2>ผู้ติดตั้งและประเภทอินเทอร์เน็ต</h2>
-        <p class="hint">คลิกป้ายเพื่อดูรายการจุดในกลุ่มนั้น</p>
-        <div id="ratioBody"></div>
-      </div>
+      <div class="feat-foot" id="ratioBody"></div>
     </div>
 
-    <div class="panel fill">
+    <div class="panel inst">
       <h2>ผู้ติดตั้งแยกตามอาคาร</h2>
-      <p class="hint">เปรียบเทียบจำนวนจุดของคณะฯ และมหาวิทยาลัยระหว่างอาคาร คลิกแท่งเพื่อดูรายละเอียด</p>
-      <div class="chart-box"><canvas id="stackBar" role="img" aria-label="กราฟแท่งผู้ติดตั้งแยกตามอาคาร"></canvas><div class="chart-empty">โหลดไลบรารีกราฟไม่สำเร็จ</div></div>
+      <p class="hint">สัดส่วนคณะฯ และมหาวิทยาลัยในแต่ละอาคาร เรียงตามจำนวนจุด</p>
+      <div class="inst-sum" id="instSum"></div>
+      <div class="inst-list" id="instList"></div>
     </div>
 
     <div class="panel fill timeline-panel">
       <h2>การติดตั้งตามช่วงเวลา</h2>
-      <p class="hint">จำนวนจุดที่บันทึกในแต่ละวันที่ และยอดสะสม คลิกแท่งเพื่อดูรายการ</p>
+      <p class="hint">จุดที่บันทึกในแต่ละวันที่ และยอดสะสม คลิกแท่งเพื่อดูรายการ</p>
       <div class="chart-box"><canvas id="timeline" role="img" aria-label="กราฟการติดตั้งตามช่วงเวลา"></canvas><div class="chart-empty">โหลดไลบรารีกราฟไม่สำเร็จ</div></div>
     </div>
   </section>
@@ -423,7 +454,8 @@ const EXPORT_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?fo
 const REFRESH_MS = 5 * 60 * 1000;   // ดึงข้อมูลใหม่อัตโนมัติทุก 5 นาที
 const FETCH_TIMEOUT_MS = 15000;     // ยกเลิกการดึงข้อมูลที่ค้างเกิน 15 วินาที
 const CACHE_KEY = 'wifi-eng-csv-v3';
-const VISIT_KEY = 'wifi-eng-visit';
+const VISIT_KEY = 'wifi-eng-visit';   // รุ่นก่อน (ย้ายเข้าประวัติอัตโนมัติ)
+const HIST_KEY = 'wifi-eng-history';
 
 /* ข้อมูลอาคาร
    floors = จำนวนชั้นจริง (ใช้วาดภาพ 3D และวิเคราะห์ความครอบคลุมรายชั้น)
@@ -655,7 +687,7 @@ function load(){
       }
       apply(parsed, 'live');
       setStatus('ok', 'ข้อมูลล่าสุด ' + thTime(lastFetch) + ' น.');
-      saveVisit();
+      saveHistory();
     } catch (err){
       console.warn('Google Sheets:', err);
       if (!DATA.length){
@@ -706,7 +738,6 @@ function computeSummary(){
     if (B.floors === 1 && rows.length && !fnums.length) fnums = [1];   // อาคารชั้นเดียว: ภาพรวมอาคาร = ครอบคลุมชั้น 1
     return {...B, rows, total: sum(rows), fac: sum(rows, 'fac'), uni: sum(rows, 'uni'), lease: sum(rows, 'lease'), msu: sum(rows, 'msu'),
       topFloor: fnums.length ? Math.max(...fnums) : 0, floorSet: new Set(fnums).size,
-      gaps: (B.floors && fnums.length) ? Array.from({length: B.floors}, (_, k) => k + 1).filter(f => !fnums.includes(f)) : [],
       rooms: new Set(rows.map(r => r.cleanLoc)).size};
   });
   const total = sum(DATA);
@@ -754,6 +785,7 @@ function render(){
       <button type="button" class="badge" style="--c:${C[kb]}" data-k="${kb}"><i></i>${LABEL[kb]} ${fmtN(b)}</button>
     </div></div>`;
   $('#ratioBody').innerHTML = ratio('ผู้ติดตั้งอุปกรณ์', T.fac, T.uni, 'fac', 'uni') + ratio('ประเภทอินเทอร์เน็ต', T.lease, T.msu, 'lease', 'msu');
+  renderBreakdown();
 
   renderMap();
   renderCharts();
@@ -761,6 +793,21 @@ function render(){
   renderTable();
   renderInsights();
   firstRender = false;
+}
+
+/* อันดับรายอาคาร + ผู้ติดตั้งแยกตามอาคาร (HTML ล้วน แสดงผลเร็ว ไม่ต้องรอไลบรารีกราฟ) */
+function renderBreakdown(){
+  const T = TOTALS;
+  const ranked = [...S].sort((a, b) => b.total - a.total || byBuilding(a.id, b.id));
+  $('#rank').innerHTML = ranked.map(b => `<li><button type="button" class="${b.total ? '' : 'zero'}" data-b="${esc(b.id)}" style="--c:${b.color}" aria-label="${esc(b.id)} ${fmtN(b.total)} จุด ${pct(b.total, T.total)}%">
+    <i></i><span class="rid">${esc(b.id)}</span><span class="rbar"><em style="width:${(b.total / T.max * 100).toFixed(1)}%"></em></span><b>${fmtN(b.total)}</b><small>${pct(b.total, T.total)}%</small></button></li>`).join('');
+  const nB = k => S.filter(b => b[k] > 0).length;
+  $('#instSum').innerHTML = `<span class="badge" style="--c:${C.fac}"><i></i>คณะฯ ${fmtN(T.fac)} จุด · ${nB('fac')} อาคาร</span><span class="badge" style="--c:${C.uni}"><i></i>มหาวิทยาลัย ${fmtN(T.uni)} จุด · ${nB('uni')} อาคาร</span>`;
+  $('#instList').innerHTML = `<div class="ihead" aria-hidden="true"><span>อาคาร</span><span>รวม</span><span class="ih3"><b>← คณะฯ</b><b>มหาวิทยาลัย →</b></span></div>`
+    + ranked.map(b => { const t = b.fac + b.uni;
+      return `<button type="button" class="irow${t ? '' : ' zero'}" data-b="${esc(b.id)}" style="--c:${b.color}" title="${t ? `คณะฯ ${fmtN(b.fac)} (${pct(b.fac, t)}%) · มหาวิทยาลัย ${fmtN(b.uni)} (${pct(b.uni, t)}%)` : 'ยังไม่มีจุด'}" aria-label="${esc(b.id)} รวม ${fmtN(b.total)} จุด คณะวิศวกรรมศาสตร์ ${fmtN(b.fac)} มหาวิทยาลัย ${fmtN(b.uni)}">
+        <span class="iid"><i></i>${esc(b.id)}</span><span class="itot">${fmtN(b.total)}</span><span class="ifac">${t ? fmtN(b.fac) : ''}</span>
+        <span class="ibar">${t ? `<em class="f" style="width:${pct(b.fac, t)}%"></em><em class="u" style="width:${pct(b.uni, t)}%"></em>` : '<span>รอข้อมูล</span>'}</span><span class="iuni">${t ? fmtN(b.uni) : ''}</span></button>`; }).join('');
 }
 
 /* =====================================================================
@@ -957,11 +1004,33 @@ function bld3D(b, opts = {}){
    สรุปแนวโน้มอัตโนมัติ
    ===================================================================== */
 let INS_TEXT = '';
-function saveVisit(){
-  try {
-    const per = {}; S.forEach(b => per[b.id] = b.total);
-    localStorage.setItem(VISIT_KEY, JSON.stringify({total: TOTALS.total, per, at: Date.now()}));
-  } catch (e) {}
+/* ประวัติยอดรายวัน (เก็บในเบราว์เซอร์ 180 วันล่าสุด) ใช้สรุปการเพิ่ม/ลดอัตโนมัติ */
+let HIST = [];
+try { const h = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); if (Array.isArray(h)) HIST = h.filter(x => x && x.d && typeof x.t === 'number'); } catch (e) {}
+if (!HIST.length && VISIT_BASE && typeof VISIT_BASE.total === 'number' && VISIT_BASE.at)   // ย้ายข้อมูลการเข้าชมรุ่นก่อน
+  HIST.push({d: dkey(new Date(VISIT_BASE.at)), t: VISIT_BASE.total, per: VISIT_BASE.per || {}, at: VISIT_BASE.at});
+function snapNow(){
+  const per = {}; S.forEach(b => { if (b.total) per[b.id] = b.total; });
+  return {d: dkey(new Date()), t: TOTALS.total, fac: TOTALS.fac, uni: TOTALS.uni, lease: TOTALS.lease, msu: TOTALS.msu, per, at: Date.now()};
+}
+/* ฐานเปรียบเทียบ = ยอดล่าสุดของวันก่อนหน้า (ถ้ายังไม่มี ใช้ยอดแรกที่เห็นในวันนี้) */
+function historyBaseline(){
+  const today = dkey(new Date());
+  for (let i = HIST.length - 1; i >= 0; i--) if (HIST[i].d < today) return HIST[i];
+  const t = HIST.find(h => h.d === today);
+  return t ? (t.first || t) : null;
+}
+function saveHistory(){
+  if (!TOTALS) return;
+  const s = snapNow(), lastH = HIST[HIST.length - 1];
+  const same = (a, b) => a && a.t === b.t && JSON.stringify(a.per) === JSON.stringify(b.per) && a.fac === b.fac && a.lease === b.lease;
+  if (lastH && lastH.d === s.d){
+    if (same(lastH, s)) return;                                    // ไม่เปลี่ยน ไม่ต้องบันทึกซ้ำ
+    s.first = lastH.first || {t: lastH.t, per: lastH.per, fac: lastH.fac, uni: lastH.uni, lease: lastH.lease, msu: lastH.msu, at: lastH.at};
+    HIST[HIST.length - 1] = s;
+  } else HIST.push(s);
+  HIST = HIST.slice(-180);
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(HIST)); } catch (e) {}
 }
 function toast(msg){
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -992,99 +1061,102 @@ function renderInsights(){
   updateInsMeta();
   renderQC();
   if (!active.length){ $('#insHeadline').textContent = 'ยังไม่มีข้อมูลจุดให้บริการในฐานข้อมูล'; $('#insCards').innerHTML = ''; $('#insRecs').innerHTML = ''; INS_TEXT = ''; return; }
-  const avg = total / active.length;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = (a, b) => Math.round((b - a) / 864e5);
+  const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmtN(Math.abs(v));
   const ranked = [...active].sort((a, b) => b.total - a.total || byBuilding(a.id, b.id));
-  const top = ranked[0];
-  const rankOf = b => 1 + active.filter(x => x.total > b.total).length;   // อันดับที่ถูกต้องเมื่อมีค่าเท่ากัน
-
-  // แนวโน้มตามวันที่บันทึก
-  const {g, keys, undated} = groupByDate();
-  const multi = keys.length > 1;
-  const first = g[keys[0]], last = g[keys[keys.length - 1]];
-  const lastAdd = multi ? last.n : 0, before = total - lastAdd;
-  const growth = before ? lastAdd / before * 100 : 0;
-  const days = multi ? (last.d - first.d) / 864e5 : 0;
-  const addedSinceFirst = multi ? total - undated - first.n : 0;
-  const perMonth = days > 0 ? addedSinceFirst / (days / 30.44) : 0;
-  const forecast = Math.round(total + perMonth * 12);
-  let acc = undated; const cum = keys.map(k => (acc += g[k].n));
-
-  // ความกระจายตัว (ดัชนี HHI)
-  const hhi = active.reduce((a, b) => a + Math.pow(b.total / total, 2), 0);
-  const concentration = hhi >= 0.4 ? 'กระจุกตัวสูง' : hhi >= 0.2 ? 'กระจุกตัวปานกลาง' : 'กระจายตัวดี';
-  const low = active.filter(b => b.total < avg * 0.5).sort((a, b) => a.total - b.total || byBuilding(a.id, b.id));
-  const single = active.filter(b => !b.fac || !b.uni);
-  const leaseB = active.filter(b => b.lease);
+  const top = ranked[0], topShare = top.total / total * 100;
+  const rankOf = b => 1 + active.filter(x => x.total > b.total).length;
   const flag = S.find(b => b.flagship);
-  const flagRank = flag && flag.total ? rankOf(flag) : 0;
-  const withFloors = active.filter(b => b.floorSet);
-  const noFloorData = active.filter(b => !b.floorSet).map(b => b.id);
-  const known = withFloors.filter(b => b.floors);
-  const covered = known.reduce((a, b) => a + Math.min(b.floorSet, b.floors), 0), allFloors = known.reduce((a, b) => a + b.floors, 0);
-  const gapB = withFloors.filter(b => b.gaps.length);
-  const gapTxt = joinTH(gapB.map(b => `${b.id} ชั้น ${b.gaps.join(', ')}`));
 
-  // เทียบการเข้าชมครั้งก่อน
-  let visit = null;
-  if (VISIT_BASE && VISIT_BASE.at && typeof VISIT_BASE.total === 'number'){
-    const ids = new Set([...S.map(b => b.id), ...Object.keys(VISIT_BASE.per || {})]);
-    const diffs = [...ids].sort(byBuilding).map(id => ({id, d: ((S.find(b => b.id === id) || {total: 0}).total) - ((VISIT_BASE.per || {})[id] || 0)})).filter(x => x.d);
-    visit = {d: total - VISIT_BASE.total, at: new Date(VISIT_BASE.at), diffs};
+  /* 1) เทียบกับข้อมูลวันก่อนหน้า (ประวัติที่บันทึกอัตโนมัติในเบราว์เซอร์) */
+  const base = historyBaseline();
+  let chg = null;
+  if (base){
+    const ids = new Set([...S.map(b => b.id), ...Object.keys(base.per || {})]);
+    const diffs = [...ids].sort(byBuilding).map(id => ({id, d: ((S.find(b => b.id === id) || {total: 0}).total) - ((base.per || {})[id] || 0)})).filter(x => x.d);
+    chg = {d: total - base.t, from: base.t, at: new Date(base.at), diffs};
   }
+  const diffTxt = c => joinTH(c.diffs.map(x => `${x.id} ${signed(x.d)}`));
 
-  /* ประโยคสรุป */
+  /* 2) รอบการติดตั้งตามวันที่บันทึกในชีต */
+  const {g, keys, undated} = groupByDate();
+  const rounds = keys.length;
+  const first = rounds ? g[keys[0]] : null, last = rounds ? g[keys[rounds - 1]] : null, prev = rounds > 1 ? g[keys[rounds - 2]] : null;
+  const lastAdd = rounds > 1 ? last.n : 0;
+  const span = rounds > 1 ? days(first.d, last.d) : 0;
+  const perMonth = span > 0 ? (total - undated - first.n) / (span / 30.44) : 0;
+  const idle = last ? days(last.d, today) : 0;
+  let acc = undated; const cum = keys.map(k => (acc += g[k].n));
+  const roundBld = R => joinTH([...R.b].sort(byBuilding).map(id => `${id} (${fmtN(sum(R.rows.filter(r => r.b === id)))})`));
+
+  /* ประโยคสรุป: เปลี่ยนถ้อยคำเองตามการเพิ่ม/ลด */
   const nowTxt = new Date().toLocaleDateString('th-TH', {day: 'numeric', month: 'long', year: 'numeric'});
   let head = `ณ วันที่ ${nowTxt} คณะวิศวกรรมศาสตร์มีจุดให้บริการ WiFi รวม <b>${fmtN(total)} จุด</b> ใน <b>${active.length} อาคาร</b>`;
-  if (multi) head += ` รอบบันทึกล่าสุดเมื่อ ${thDate(last.d)} เพิ่มขึ้น <b>${fmtN(lastAdd)} จุด (+${growth.toFixed(1)}%)</b>`;
-  if (flag && flag.total) head += ` โดย<b>อาคาร ${esc(flag.id)} ${esc(flag.flagship)}</b> เปิดให้บริการแล้ว ${fmtN(flag.total)} จุด`;
-  head += ` อาคาร ${esc(top.id)} ยังเป็นศูนย์กลางหลักที่ ${pct(top.total, total)}% ของจุดทั้งหมด`;
+  if (chg && chg.d !== 0) head += ` ${chg.d > 0 ? 'เพิ่มขึ้น' : 'ลดลง'} <b>${fmtN(Math.abs(chg.d))} จุด</b> จากเมื่อ ${thDate(chg.at)} (${diffTxt(chg)})`;
+  else if (rounds > 1) head += ` รอบบันทึกล่าสุดเมื่อ ${thDate(last.d)} เพิ่ม <b>${fmtN(lastAdd)} จุด</b> ใน ${joinTH([...last.b].sort(byBuilding))}`;
+  if (flag && flag.total) head += ` อาคาร ${esc(flag.id)} ${esc(flag.flagship)} มี ${fmtN(flag.total)} จุด`;
+  head += ` อาคาร ${esc(top.id)} มีจุดมากที่สุด ${pct(top.total, total)}% ของทั้งหมด`;
   $('#insHeadline').innerHTML = head;
 
-  /* การ์ดวิเคราะห์ */
   const cards = [];
-  cards.push({c: '#1BA94C', title: 'แนวโน้มการเติบโต', tag: multi ? (lastAdd > 0 ? 'เพิ่มขึ้น' : 'คงที่') : 'เริ่มต้น',
-    m: multi ? `+${fmtN(lastAdd)}<small>จุดในรอบล่าสุด</small>` : `${fmtN(total)}<small>จุดเริ่มต้น</small>`,
-    spark: cum,
-    text: multi
-      ? `รอบล่าสุด ${thDate(last.d)} เพิ่มจุดใน ${joinTH([...last.b].sort(byBuilding))} ตั้งแต่ ${thDate(first.d)} เพิ่มขึ้นเฉลี่ย ${perMonth.toFixed(1)} จุดต่อเดือน หากรักษาอัตรานี้ คาดว่าจะมีประมาณ ${forecast} จุดใน 12 เดือนข้างหน้า`
-      : `ข้อมูลมีรอบการบันทึกเดียว ระบบจะคำนวณอัตราการเติบโตเมื่อมีการบันทึกรอบถัดไป`});
-  if (flag) cards.push({c: flag.color, title: `อาคาร ${flag.id} ${flag.flagship}`, tag: flag.total ? `อันดับ ${flagRank} ของคณะ` : 'รอข้อมูลจุดติดตั้ง',
+  /* การ์ด 1: การเปลี่ยนแปลงจำนวนจุด */
+  if (chg){
+    const changed = chg.d !== 0 || chg.diffs.length;
+    cards.push({c: chg.d > 0 ? '#1BA94C' : chg.d < 0 ? '#D9366C' : '#5F6B80', title: 'การเปลี่ยนแปลงจำนวนจุด',
+      tag: chg.d > 0 ? 'เพิ่มขึ้น' : chg.d < 0 ? 'ลดลง' : changed ? 'ปรับรายการ' : 'คงที่',
+      m: chg.d !== 0 ? `${signed(chg.d)}<small>จุด จากเมื่อ ${thDate(chg.at)}</small>` : `${fmtN(total)}<small>จุด เท่าเดิม</small>`,
+      spark: HIST.length > 1 ? HIST.slice(-12).map(h => h.t) : null,
+      text: chg.d !== 0
+        ? `จาก ${fmtN(chg.from)} เป็น ${fmtN(total)} จุด (${chg.d > 0 ? '+' : '−'}${pct(Math.abs(chg.d), chg.from)}%) รายอาคาร ${diffTxt(chg)}`
+        : changed ? `จำนวนรวมเท่าเดิม แต่มีการย้ายจุดระหว่างอาคาร ${diffTxt(chg)}` : `ไม่มีการเพิ่มหรือลดจุดตั้งแต่ ${thDT(chg.at)} น.`});
+  } else {
+    cards.push({c: '#5F6B80', title: 'การเปลี่ยนแปลงจำนวนจุด', tag: 'เริ่มติดตาม', m: `${fmtN(total)}<small>จุด ณ วันนี้</small>`,
+      text: 'ระบบเริ่มบันทึกยอดรายวันในเบราว์เซอร์นี้แล้ว เมื่อจำนวนจุดเพิ่มหรือลดในวันถัดไป จะสรุปผลต่างให้อัตโนมัติ'});
+  }
+  /* การ์ด 2: รอบการติดตั้ง */
+  cards.push({c: '#5C5BD4', title: 'รอบการบันทึกการติดตั้ง', tag: rounds ? `${rounds} รอบ` : 'ไม่มีวันที่',
+    m: rounds > 1 ? `+${fmtN(lastAdd)}<small>จุดในรอบล่าสุด</small>` : `${fmtN(total)}<small>จุด</small>`, spark: cum,
+    text: !rounds ? 'ยังไม่มีรายการที่ระบุวันที่บันทึก'
+      : rounds === 1 ? `บันทึกรอบเดียวเมื่อ ${thDate(last.d)} รวม ${fmtN(last.n)} จุด (ผ่านมา ${idle} วัน)`
+      : `รอบล่าสุด ${thDate(last.d)} เพิ่มใน ${roundBld(last)} ห่างจากรอบก่อน ${days(prev.d, last.d)} วัน ตั้งแต่ ${thDate(first.d)} เพิ่มเฉลี่ย ${perMonth.toFixed(1)} จุดต่อเดือน`
+        + (rounds >= 4 ? ` หากรักษาอัตรานี้ คาดว่าจะมีประมาณ ${Math.round(total + perMonth * 12)} จุดใน 12 เดือน` : '')
+        + (idle > 0 ? ` ผ่านมา ${idle} วันนับจากรอบล่าสุด` : '')});
+  /* การ์ด 3: สัดส่วนรายอาคาร */
+  const byVal = {}; active.forEach(b => (byVal[b.total] ||= []).push(b.id));
+  const vals = Object.keys(byVal).map(Number).sort((a, b) => b - a);
+  const zero = S.filter(b => !b.total).map(b => b.id);
+  const minV = vals[vals.length - 1];
+  cards.push({c: '#2F80F6', title: 'สัดส่วนรายอาคาร', tag: topShare >= 60 ? 'กระจุกตัวสูง' : topShare >= 40 ? 'กระจุกตัวปานกลาง' : 'กระจายตัว',
+    m: `${pct(top.total, total)}%<small>อยู่ที่ ${top.id}</small>`,
+    text: (vals.length === 1
+        ? `ทุกอาคารที่มีสัญญาณมีจุดเท่ากัน อาคารละ ${fmtN(vals[0])} จุด`
+        : `อันดับ ${vals.slice(0, Math.min(3, vals.length - 1)).map((v, i) => `${i + 1} ${joinTH(byVal[v].sort(byBuilding))} ${fmtN(v)} จุด`).join(', ')}`
+          + ` น้อยที่สุด ${joinTH(byVal[minV].sort(byBuilding))} ${byVal[minV].length > 1 ? 'อาคารละ ' : ''}${fmtN(minV)} จุด`
+          + ` อาคารอื่นนอกจาก ${top.id} รวม ${fmtN(total - top.total)} จุด (${pct(total - top.total, total)}%)`)
+      + (zero.length ? ` ยังไม่มีจุด ${joinTH(zero)}` : '')});
+  /* การ์ด 4: อาคารหลักหลังใหม่ */
+  if (flag) cards.push({c: flag.color, title: `อาคาร ${flag.id} ${flag.flagship}`, tag: flag.total ? `อันดับ ${rankOf(flag)} ของคณะ` : 'รอข้อมูลจุดติดตั้ง',
     m: `${fmtN(flag.total)}<small>จุด</small>`,
     text: flag.total
-      ? `คิดเป็น ${pct(flag.total, total)}% ของคณะ ติดตั้งโดยคณะฯ ${fmtN(flag.fac)} จุด และมหาวิทยาลัย ${fmtN(flag.uni)} จุด`
-        + (flagRank > 1 ? ` ยังน้อยกว่าอาคาร ${top.id} อยู่ ${fmtN(top.total - flag.total)} จุด ในฐานะอาคารที่ใหญ่ที่สุด ควรวางแผนขยายให้ครอบคลุมทุกชั้น` : ` และเป็นอาคารที่มีจุดมากที่สุดของคณะแล้ว`)
-      : `อาคารพร้อมใช้งาน${flag.floors ? ' ' + flag.floors + ' ชั้น' : ''} ยังไม่มีจุดในระบบ ตัวเลขจะเพิ่มทันทีเมื่อกรอกรายการของอาคารนี้ในชีต`});
-  cards.push({c: '#5C5BD4', title: 'การกระจายตัวของจุดบริการ', tag: concentration,
-    m: `${pct(top.total, total)}%<small>อยู่ที่ ${top.id}</small>`,
-    text: `เฉลี่ย ${avg.toFixed(1)} จุดต่ออาคาร ดัชนีความกระจุกตัว ${hhi.toFixed(2)} (ยิ่งใกล้ 0 ยิ่งกระจายทั่วถึง) ` + (hhi >= 0.4 ? `จุดบริการส่วนใหญ่รวมอยู่ในอาคารเดียว อาคารอื่นอาจได้รับสัญญาณไม่ทั่วถึง` : `การกระจายจุดอยู่ในระดับที่รองรับผู้ใช้ได้หลายอาคาร`)});
-  cards.push({c: '#E8457A', title: 'อาคารที่ควรพิจารณาเพิ่มจุด', tag: low.length ? `${low.length} อาคาร` : 'ไม่มี',
-    m: low.length ? `${fmtN(low[0].total)}<small>จุดน้อยที่สุด (${low[0].id})</small>` : `0<small>อาคาร</small>`,
-    text: low.length
-      ? `อาคาร ${joinTH(low.map(b => `${b.id} (${fmtN(b.total)} จุด)`))} มีจุดต่ำกว่าครึ่งของค่าเฉลี่ย (${(avg / 2).toFixed(1)} จุด) ควรสำรวจความแรงสัญญาณและจำนวนผู้ใช้จริง`
-      : `ทุกอาคารมีจำนวนจุดไม่ต่ำกว่าครึ่งของค่าเฉลี่ย`});
+      ? `คิดเป็น ${pct(flag.total, total)}% ของคณะ ติดตั้งโดยคณะฯ ${fmtN(flag.fac)} จุด มหาวิทยาลัย ${fmtN(flag.uni)} จุด`
+        + (rankOf(flag) > 1 ? ` น้อยกว่าอาคาร ${top.id} อยู่ ${fmtN(top.total - flag.total)} จุด` : ' เป็นอาคารที่มีจุดมากที่สุดของคณะ')
+      : `อาคารพร้อมใช้งาน${flag.floors ? ' ' + flag.floors + ' ชั้น' : ''} ยังไม่มีจุดในชีต ตัวเลขจะเพิ่มทันทีเมื่อกรอกรายการของอาคาร ${flag.id}`});
+  /* การ์ด 5: ผู้ติดตั้ง */
+  const topBy = k => { const x = [...S].filter(b => b[k] > 0).sort((a, b) => b[k] - a[k] || byBuilding(a.id, b.id)); return x.length ? `${x[0].id} ${fmtN(x[0][k])} จุด` : ''; };
+  const nB = k => S.filter(b => b[k] > 0).length;
+  const instChg = base && base.fac != null ? ` เทียบกับเมื่อ ${thDate(new Date(base.at))} คณะฯ ${signed(T.fac - base.fac)} มหาวิทยาลัย ${signed(T.uni - base.uni)}` : '';
   cards.push({c: '#1E6BFF', title: 'สัดส่วนผู้ติดตั้งอุปกรณ์', tag: `คณะฯ ${pct(T.fac, T.fac + T.uni)}%`,
     m: `${fmtN(T.fac)} : ${fmtN(T.uni)}<small>คณะฯ ต่อ มหาวิทยาลัย</small>`,
-    text: single.length
-      ? `อาคาร ${joinTH(single.map(b => b.id + (b.fac ? ' (คณะฯ)' : ' (มหาวิทยาลัย)')))} มีผู้ติดตั้งเพียงฝ่ายเดียว ควรกำหนดผู้รับผิดชอบดูแลให้ชัดเจน`
-      : `ทุกอาคารได้รับการติดตั้งจากทั้งคณะฯ และมหาวิทยาลัย`});
+    text: `คณะฯ ติดตั้ง ${fmtN(T.fac)} จุดใน ${nB('fac')} อาคาร${T.fac ? ` (มากที่สุด ${topBy('fac')})` : ''} มหาวิทยาลัยติดตั้ง ${fmtN(T.uni)} จุดใน ${nB('uni')} อาคาร${T.uni ? ` (มากที่สุด ${topBy('uni')})` : ''}`
+      + (instChg && (T.fac !== base.fac || T.uni !== base.uni) ? instChg : '')});
+  /* การ์ด 6: ประเภทอินเทอร์เน็ต */
+  const leaseB = active.filter(b => b.lease);
   cards.push({c: '#12A89D', title: 'ประเภทอินเทอร์เน็ต', tag: `เช่าซื้อ ${pct(T.lease, T.lease + T.msu)}%`,
-    m: `${fmtN(T.lease)}<small>จุดเช่าซื้อ</small>`,
-    text: T.lease
-      ? `อินเทอร์เน็ตเช่าซื้ออยู่ในอาคาร ${joinTH(leaseB.map(b => `${b.id} (${fmtN(b.lease)} จุด)`))} อีก ${fmtN(T.msu)} จุดใช้เครือข่าย MSU ควรติดตามรอบสัญญาเช่าและค่าใช้จ่าย`
-      : `ทุกจุดใช้เครือข่าย MSU ไม่มีภาระค่าเช่าอินเทอร์เน็ต`});
-  cards.push({c: '#FB8C2C', title: 'ความครอบคลุมรายชั้น', tag: `${withFloors.length} จาก ${active.length} อาคารระบุชั้น`,
-    m: allFloors ? `${covered}/${allFloors}<small>ชั้นที่มีจุดติดตั้ง (${pct(covered, allFloors)}%)</small>` : `-<small>ยังไม่มีข้อมูลรายชั้น</small>`,
-    text: (withFloors.length ? 'มีจุดติดตั้ง ' + withFloors.map(b => b.floors ? `${b.id} ${b.floorSet}/${b.floors} ชั้น` : `${b.id} ${b.floorSet} ชั้น`).join(', ') : 'ยังไม่มีอาคารใดระบุชั้น')
-      + (gapB.length ? ` ชั้นที่ยังไม่มีจุดบริการ ได้แก่ ${gapTxt}` : '')
-      + (noFloorData.length ? ` ส่วนอาคาร ${joinTH(noFloorData)} บันทึกเป็นภาพรวมอาคาร ควรระบุชั้นและห้องเพื่อให้วิเคราะห์ได้ละเอียดขึ้น` : '')});
-  const vChanged = visit && (visit.d !== 0 || visit.diffs.length > 0);
-  cards.push({c: '#172033', title: 'เทียบกับการเข้าชมครั้งก่อน', tag: visit ? (vChanged ? 'มีการเปลี่ยนแปลง' : 'คงที่') : 'เข้าชมครั้งแรก',
-    m: visit ? `${visit.d > 0 ? '+' : ''}${fmtN(visit.d)}<small>จุด</small>` : `${fmtN(total)}<small>จุด</small>`,
-    text: visit
-      ? (vChanged
-          ? `เทียบกับ ${thDT(visit.at)} น. ` + visit.diffs.map(x => `${x.id} ${x.d > 0 ? '+' : ''}${fmtN(x.d)}`).join(', ')
-          : `ไม่มีการเปลี่ยนแปลงตั้งแต่ ${thDT(visit.at)} น.`)
-      : `ระบบจะจดจำข้อมูลครั้งนี้ไว้ในเบราว์เซอร์ และแสดงความเปลี่ยนแปลงให้เห็นเมื่อกลับมาเข้าชมอีกครั้ง`});
+    m: `${fmtN(T.lease)} : ${fmtN(T.msu)}<small>เช่าซื้อ ต่อ MSU</small>`,
+    text: (T.lease ? `อินเทอร์เน็ตเช่าซื้อ ${fmtN(T.lease)} จุดในอาคาร ${joinTH(leaseB.map(b => `${b.id} (${fmtN(b.lease)})`))} ` : 'ไม่มีจุดที่ใช้อินเทอร์เน็ตเช่าซื้อ ')
+      + `เครือข่าย MSU ${fmtN(T.msu)} จุดใน ${nB('msu')} อาคาร`
+      + (base && base.lease != null && (T.lease !== base.lease || T.msu !== base.msu) ? ` เทียบกับเมื่อ ${thDate(new Date(base.at))} เช่าซื้อ ${signed(T.lease - base.lease)} MSU ${signed(T.msu - base.msu)}` : '')});
 
   $('#insCards').innerHTML = cards.map(x => {
     const mx = x.spark && x.spark.length > 1 ? Math.max(...x.spark) : 0;
@@ -1095,23 +1167,21 @@ function renderInsights(){
     <p>${esc(x.text)}</p></article>`;
   }).join('');
 
-  /* ข้อเสนอแนะตามเงื่อนไขข้อมูล */
+  /* ข้อเสนอแนะ: สร้างจากข้อเท็จจริงในข้อมูลเท่านั้น */
   const recs = [];
-  if (flag && flag.total && flagRank > 1) recs.push(`เร่งขยายจุดบริการในอาคาร ${flag.id} ให้สอดคล้องกับบทบาทอาคารหลักหลังใหม่ที่ใหญ่ที่สุดของคณะ`);
-  if (flag && !flag.total) recs.push(`วางแผนติดตั้ง WiFi อาคาร ${flag.id} ให้ครอบคลุม${flag.floors ? 'ทั้ง ' + flag.floors + ' ชั้น' : 'ทุกชั้น'}`);
-  if (low.length) recs.push(`สำรวจความต้องการใช้งานในอาคาร ${joinTH(low.map(b => b.id))} ซึ่งมีจุดบริการน้อยกว่าค่าเฉลี่ยอย่างชัดเจน`);
-  if (hhi >= 0.4) recs.push(`ลดการพึ่งพาอาคาร ${top.id} โดยกระจายจุดใหม่ไปยังอาคารอื่น เพื่อให้นิสิตและบุคลากรได้รับบริการทั่วถึง`);
-  if (T.lease) recs.push(`ทบทวนความคุ้มค่าของอินเทอร์เน็ตเช่าซื้อ ${fmtN(T.lease)} จุด เทียบกับการย้ายไปใช้เครือข่าย MSU`);
-  if (gapB.length) recs.push(`เพิ่มจุดบริการในชั้นที่ยังไม่มีสัญญาณ ได้แก่ ${gapTxt}`);
-  if (noFloorData.length) recs.push(`ปรับการบันทึกข้อมูลอาคาร ${joinTH(noFloorData)} ให้ระบุชั้นและห้อง เพื่อใช้วางแผนบำรุงรักษาได้แม่นยำ`);
+  if (chg && chg.d < 0) recs.push(`จำนวนจุดลดลง ${fmtN(-chg.d)} จุดจากเมื่อ ${thDate(chg.at)} (${diffTxt(chg)}) ตรวจสอบว่าเป็นการถอดอุปกรณ์จริงหรือแถวในชีตถูกลบ`);
+  if (flag && !flag.total) recs.push(`วางแผนติดตั้ง WiFi อาคาร ${flag.id} ${flag.flagship}${flag.floors ? ' ' + flag.floors + ' ชั้น' : ''} และบันทึกในชีตเมื่อติดตั้งแล้ว`);
+  if (topShare >= 60) recs.push(`จุดบริการ ${pct(top.total, total)}% อยู่ที่อาคาร ${top.id} พิจารณากระจายจุดใหม่ไปยังอาคารอื่น เพื่อให้บริการทั่วถึง`);
+  if (T.lease) recs.push(`ทบทวนความคุ้มค่าของอินเทอร์เน็ตเช่าซื้อ ${fmtN(T.lease)} จุด เทียบกับการใช้เครือข่าย MSU`);
+  if (last && idle > 180) recs.push(`ไม่มีการบันทึกการติดตั้งรอบใหม่มา ${idle} วัน หากมีการติดตั้งเพิ่ม ควรบันทึกในชีตเพื่อให้รายงานเป็นปัจจุบัน`);
   const qcN = DATA.filter(r => r.issues.length).length + PARSED.skipped.length;
   if (qcN) recs.push(`ตรวจแก้ข้อมูลในชีต ${qcN} แถวตามรายการตรวจสอบความถูกต้องด้านล่าง`);
-  if (!recs.length) recs.push('การกระจายจุดบริการอยู่ในเกณฑ์ดี ติดตามแนวโน้มต่อเนื่องในรอบการบันทึกถัดไป');
+  if (!recs.length) recs.push('ข้อมูลเป็นปัจจุบันและสอดคล้องกัน ติดตามการเปลี่ยนแปลงต่อเนื่องในรอบการบันทึกถัดไป');
   $('#insRecs').innerHTML = recs.map(r => `<li>${esc(r)}</li>`).join('');
 
   const strip = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   INS_TEXT = `สรุปแนวโน้มจุดให้บริการ WiFi คณะวิศวกรรมศาสตร์ มมส.\n\n${strip(head)}\n\n`
-    + cards.map(x => `• ${x.title}: ${x.text}`).join('\n')
+    + cards.map(x => `• ${x.title}: ${strip(x.m.replace(/<small>/, ' '))} — ${x.text}`).join('\n')
     + `\n\nข้อเสนอแนะ\n` + recs.map((r, i) => `${i + 1}. ${r}`).join('\n')
     + `\n\nดูแดชบอร์ด: ${location.href.split('#')[0]}`;
 }
@@ -1162,19 +1232,8 @@ function renderCharts(){
     type: 'doughnut', plugins: [centerText],
     data: {labels: has.map(b => b.id), datasets: [{data: has.map(b => b.total), backgroundColor: has.map(b => b.color), borderColor: '#fff', borderWidth: 3, hoverOffset: 10}]},
     options: {cutout: '64%', maintainAspectRatio: false, animation: anim, layout: {padding: 8},
-      plugins: {legend: {position: 'right', labels: {usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 10}},
+      plugins: {legend: {display: false},
         tooltip: {callbacks: {label: c => ` ${c.label}: ${fmtN(c.raw)} จุด (${pct(c.raw, TOTALS.total)}%)`}}},
-      onClick: (e, el) => { if (el.length) openBuilding(has[el[0].index].id); }, onHover: pointer}
-  });
-
-  charts.stack = new Chart($('#stackBar'), {
-    type: 'bar',
-    data: {labels: has.map(b => b.id), datasets: [
-      {label: LABEL.fac, data: has.map(b => b.fac), backgroundColor: C.fac, borderRadius: 4},
-      {label: LABEL.uni, data: has.map(b => b.uni), backgroundColor: C.uni, borderRadius: 4}]},
-    options: {indexAxis: 'y', maintainAspectRatio: false, animation: anim,
-      scales: {x: {stacked: true, grid: {color: '#EEF1F6'}, ticks: {precision: 0}}, y: {stacked: true, grid: {display: false}}},
-      plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8}}},
       onClick: (e, el) => { if (el.length) openBuilding(has[el[0].index].id); }, onHover: pointer}
   });
 
@@ -1185,7 +1244,7 @@ function renderCharts(){
   keys.forEach(k => { labels.push(thDate(g[k].d)); bars.push(g[k].n); cum.push(acc += g[k].n); buckets.push({t: `บันทึกวันที่ ${thDate(g[k].d)}`, rows: g[k].rows}); });
   charts.timeline = new Chart($('#timeline'), {
     data: {labels, datasets: [
-      {type: 'bar', label: 'จุดที่บันทึกในวันนั้น', data: bars, backgroundColor: '#5C5BD4', borderRadius: 6, maxBarThickness: 56},
+      {type: 'bar', label: 'จุดที่บันทึกในวันนั้น', data: bars, backgroundColor: '#5C5BD4', borderRadius: 6, maxBarThickness: 40},
       {type: 'line', label: 'สะสม', data: cum, borderColor: C.lease, backgroundColor: C.lease, tension: .3, pointRadius: 5}]},
     options: {maintainAspectRatio: false, animation: anim,
       scales: {y: {beginAtZero: true, grid: {color: '#EEF1F6'}, ticks: {precision: 0}}, x: {grid: {display: false}}},
@@ -1262,13 +1321,11 @@ function mergeLoc(rows){
     const x = m.get(key) || {loc: r.cleanLoc, net: r.net, prov: r.prov, n: 0, k: 0}; x.n += r.n; x.k++; m.set(key, x); });
   return [...m.values()];
 }
-function floorsHTML(rows, floors = 0){
+function floorsHTML(rows){
   const g = {}, order = {};
   rows.forEach(r => { (g[r.floor] ||= []).push(r); order[r.floor] = r.fnum != null ? r.fnum : (r.floor === 'ทั่วทั้งอาคาร' ? 0 : 99); });
-  if (floors && rows.some(r => r.fnum != null))
-    for (let f = 1; f <= floors; f++){ const k = 'ชั้น ' + f; if (!g[k]){ g[k] = []; order[k] = f; } }
   return `<div class="floors">${Object.keys(g).sort((a, b) => order[a] - order[b]).map(f => `
-    <div class="floor"${g[f].length ? '' : ' style="border-style:dashed;background:#FAFBFC"'}><h4><span>${esc(f)}</span><span>${fmtN(sum(g[f]))} จุด</span></h4>${g[f].length ? '' : '<p style="margin:0;font-size:13.5px;color:#9A5B00">ยังไม่มีจุดให้บริการในชั้นนี้</p>'}<ul>
+    <div class="floor"><h4><span>${esc(f)}</span><span>${fmtN(sum(g[f]))} จุด</span></h4><ul>
       ${mergeLoc(g[f]).map(x => `<li><span>${esc(x.loc)} <span class="badge" style="--c:${C[x.net]}">${SHORT[x.net]}</span>${x.k > 1 ? ` <small style="color:#5F6B80">${x.k} รายการ</small>` : ''}</span><em style="color:${C[x.prov]}">${fmtN(x.n)}</em></li>`).join('')}
     </ul></div>`).join('')}</div>`;
 }
@@ -1284,7 +1341,7 @@ function openBuilding(id){
   openModal(`อาคาร ${id}${b.name ? ' ' + b.name : ''}`, `${b.floors ? b.floors + ' ชั้น · ' : ''}${fmtN(b.total)} จุดให้บริการ คิดเป็น ${pct(b.total, total)}% ของคณะ ใน ${b.rooms} ตำแหน่ง`, b.color,
     `<div class="m-hero">${bld3D(b)}
        <div class="m-stats">${statBox('จุดทั้งหมด', fmtN(b.total), b.color)}${statBox(LABEL.fac, fmtN(b.fac), C.fac)}${statBox(LABEL.uni, fmtN(b.uni), C.uni)}${statBox(LABEL.lease, fmtN(b.lease), C.lease)}${statBox(LABEL.msu, fmtN(b.msu), C.msu)}${statBox('อันดับในคณะ', 1 + S.filter(x => x.total > b.total).length, '#172033')}</div></div>
-     <div class="m-section">ตำแหน่งติดตั้งแยกตามชั้น${b.floors ? ` (อาคาร ${b.floors} ชั้น)` : ''}</div>${floorsHTML(b.rows, b.floors)}
+     <div class="m-section">ตำแหน่งติดตั้งตามที่บันทึกในชีต <span style="font-weight:400;font-size:13px;color:#5F6B80">(จุดหนึ่งกระจายสัญญาณได้ 2-3 ชั้น)</span></div>${floorsHTML(b.rows)}
      <div class="m-section">รายการทั้งหมดในอาคาร</div>${miniTable(b.rows)}`);
 }
 function openList(title, rows, color, field = 'n'){
